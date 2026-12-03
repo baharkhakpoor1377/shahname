@@ -588,20 +588,6 @@ body.svo #horizon .fade{background:linear-gradient(180deg,rgba(5,10,31,.2),rgba(
 body.svo #horizon #hzShaft{opacity:.35}
 @media (prefers-reduced-motion:reduce){#horizon .hz-rays,#horizon svg.hz-orn,#horizon .hz-float,#horizon svg.hz-spark{animation:none}}
 
-
-/* arches (طاق‌های نور) for the story rail */
-#grid .gi{--cw:min(44vw,196px);--ar:calc((var(--cw) - 16px)/2)}
-#grid .gi .arc{position:relative;margin:10px 8px 0}
-#grid .gi .arc::before{content:"";position:absolute;inset:-7px;border-radius:calc(var(--ar) + 7px) calc(var(--ar) + 7px) 18px 18px;box-shadow:inset 0 0 0 1px rgba(233,185,90,.5);pointer-events:none;transition:box-shadow .3s}
-#grid .gi:hover .arc::before{box-shadow:inset 0 0 0 1.5px rgba(247,205,76,.95),0 0 22px rgba(247,205,76,.25)}
-#grid .gi .arc::after{content:"";position:absolute;left:50%;top:-19px;width:26px;height:26px;transform:translateX(-50%);z-index:6;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cpath d='M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5Z' fill='none' stroke='%23f7cd4c' stroke-width='1.8'/%3E%3Ccircle r='2.2' fill='%23f7cd4c'/%3E%3C/svg%3E") center/20px no-repeat,radial-gradient(circle,#0a1030 52%,transparent 70%);pointer-events:none}
-#grid .gi .cover{border-radius:var(--ar) var(--ar) 12px 12px;overflow:hidden}
-#grid .gi .gt{text-align:center;bottom:22px;font-size:14.5px}
-#grid .gi .gt small{display:block;font-size:10.5px;font-weight:400;color:#b9c4e4;margin-top:1px;text-shadow:none}
-#grid .gi .bar{margin:16px 8px 5px}
-#grid .gi .lbl{padding-inline:8px;text-align:center}
-#grid{padding-top:20px}
-
 `;
 
 /* ================= markup ================= */
@@ -1120,7 +1106,7 @@ function renderPager(){
       <div class="ctt"><div class="hnow">${n?'':'قصه‌ی امشب'}</div><h2>${esc(s.title)}</h2><i class="gline"></i><div class="hrow"><span class="hplay ring gold"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#1a1203"/></svg></span><div class="len">${lenText(s)}</div></div></div></a>
     <div class="hmeta"><div class="lbl">${label(s.id)}</div>${seq.length>1?'<div class="pdots">'+seq.map((_,m)=>`<i class="${m===n?'on':''}"></i>`).join('')+'</div>':''}</div></article>`).join('')
     +(seq.length>1?'<button class="pnav l" type="button" aria-label="بعدی"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="pnav r" type="button" aria-label="قبلی"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>':'');
-  $('#grid').innerHTML=older.map(s=>`<a class="gi" href="#story-${s.id}"><div class="arc"><div class="cover ring">${coverHTML(s)}<i class="cgrad"></i><span class="num">${fa(s.id)}</span><div class="gt">${esc(s.title)}${(t=>t?`<small>${t}</small>`:'')(lenText(s).replace('قصه کوتاه','').replace('·','').trim())}</div></div></div>
+  $('#grid').innerHTML=older.map(s=>`<a class="gi" href="#story-${s.id}"><div class="cover ring">${coverHTML(s)}<i class="cgrad"></i><span class="num">${fa(s.id)}</span>${(t=>t?`<span class="chip">${t}</span>`:'')(lenText(s).replace('قصه کوتاه','').replace('·','').trim())}<div class="gt">${esc(s.title)}</div></div>
     <div class="bar"><b style="width:${barW(s.id)}%"></b></div><div class="lbl">${label(s.id)}</div></a>`).join('');
   HZ.seq=seq;idx=0;const sec=$('#grid').previousElementSibling;if(sec&&sec.classList.contains('sec'))sec.hidden=!older.length;
   pager.scrollTo({left:0,behavior:'instant'});initGridNav();setCur(0);
