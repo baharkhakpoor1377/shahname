@@ -557,6 +557,20 @@ body.svo #horizon .fade{background:linear-gradient(180deg,rgba(5,10,31,.2),rgba(
 @media (min-width:900px){.pv-nav{background:none}}
 @media (prefers-reduced-motion:reduce){.pv-disc,.pv-orb,.sb::before,.pv-hint svg{animation:none}}
 
+
+/* desktop hero: title close to the photo, play button in the photo's corner, length under the title */
+@media (min-width:900px){
+  #pager{height:calc(var(--ph) + 235px)}
+  #pager .hero .ctt,#pager .hero .hrow{display:contents}
+  #pager .hero .ctt>*,#pager .hero .hrow>*{opacity:0;pointer-events:none;transition:opacity .35s}
+  #pager .slide[data-k="0"] .hero .ctt>*,#pager .slide[data-k="0"] .hero .hrow>*{opacity:1}
+  #pager .slide[data-k="0"] .hero .hplay{pointer-events:auto}
+  #pager .hero .hnow{position:absolute;left:0;right:0;top:calc(var(--ph) + 10px);text-align:center;margin:0}
+  #pager .hero .ctt h2{position:absolute;left:0;right:0;top:calc(var(--ph) + 12px);margin:0;font-size:44px;line-height:1.75;white-space:nowrap;text-align:center}
+  #pager .hero .len{position:absolute;left:0;right:0;top:calc(var(--ph) + 86px);text-align:center;font-size:14px}
+  #pager .hero .hplay{position:absolute!important;right:16px;bottom:16px;width:60px;height:60px;z-index:4}
+}
+
 `;
 
 /* ================= markup ================= */
