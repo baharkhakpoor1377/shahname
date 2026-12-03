@@ -571,6 +571,23 @@ body.svo #horizon .fade{background:linear-gradient(180deg,rgba(5,10,31,.2),rgba(
   #pager .hero .hplay{position:absolute!important;right:16px;bottom:16px;width:60px;height:60px;z-index:4}
 }
 
+
+/* crescent moon: geometric star ring + shaft of light */
+@keyframes hzfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes hztw{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+#horizon .moon{overflow:visible}
+#horizon .moon .glow2{position:absolute;inset:-60%;border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.42) 0%,rgba(194,103,45,.2) 30%,transparent 62%);animation:breathe 5s ease-in-out infinite}
+#horizon .hz-rays{position:absolute;left:-110%;top:-110%;width:320%;height:320%;border-radius:50%;-webkit-mask-image:radial-gradient(circle,#000 8%,transparent 58%);mask-image:radial-gradient(circle,#000 8%,transparent 58%)}
+#horizon .hz-rays.a{background:repeating-conic-gradient(from 0deg,rgba(255,226,154,.15) 0deg 4deg,transparent 4deg 14deg);animation:pvrot 120s linear infinite}
+#horizon .hz-rays.b{background:repeating-conic-gradient(from 0deg,rgba(255,226,154,.1) 0deg 2deg,transparent 2deg 9deg);animation:pvrot 190s linear infinite reverse}
+#horizon svg.hz-orn{position:absolute;left:-50%;top:-50%;width:200%;height:200%;animation:pvrot 150s linear infinite;overflow:visible}
+#horizon .hz-float{position:absolute;inset:0;animation:hzfl 8s ease-in-out infinite}
+#horizon svg.hz-cres{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 22px rgba(255,214,120,.8))}
+#horizon svg.hz-spark{position:absolute;left:84%;top:10%;width:11%;height:11%;overflow:visible;animation:hztw 3s ease-in-out infinite}
+#horizon #hzShaft{position:absolute;left:0;top:0;width:560px;height:100px;background:linear-gradient(180deg,rgba(255,226,154,.2),rgba(255,226,154,0) 85%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);filter:blur(10px);transition:transform 2s cubic-bezier(.2,.7,.2,1),opacity 2s;will-change:transform}
+body.svo #horizon #hzShaft{opacity:.35}
+@media (prefers-reduced-motion:reduce){#horizon .hz-rays,#horizon svg.hz-orn,#horizon .hz-float,#horizon svg.hz-spark{animation:none}}
+
 `;
 
 /* ================= markup ================= */
@@ -579,7 +596,11 @@ const SHELL=`
 <div id="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <canvas id="sky"></canvas>
 <div id="horizon" aria-hidden="true"><div class="tint"></div>
-<div class="moon" id="hzMoon"><div class="glow2"></div><div class="disc"><i style="left:20%;top:27%;width:15%;height:15%"></i><i style="left:57%;top:47%;width:23%;height:23%"></i></div></div>
+<div class="moon" id="hzMoon"><div class="hz-rays a"></div><div class="hz-rays b"></div><div class="glow2"></div>
+<svg class="hz-orn" viewBox="0 0 480 480" aria-hidden="true"><polygon points="240.0,33.6 272.8,75.2 319.0,49.3 333.3,100.3 385.9,94.1 379.7,146.7 430.7,161.0 404.8,207.2 446.4,240.0 404.8,272.8 430.7,319.0 379.7,333.3 385.9,385.9 333.3,379.7 319.0,430.7 272.8,404.8 240.0,446.4 207.2,404.8 161.0,430.7 146.7,379.7 94.1,385.9 100.3,333.3 49.3,319.0 75.2,272.8 33.6,240.0 75.2,207.2 49.3,161.0 100.3,146.7 94.1,94.1 146.7,100.3 161.0,49.3 207.2,75.2" fill="none" stroke="rgba(247,205,76,.55)" stroke-width="1.1"/><polygon points="240.0,91.2 285.9,129.1 345.2,134.8 350.9,194.1 388.8,240.0 350.9,285.9 345.2,345.2 285.9,350.9 240.0,388.8 194.1,350.9 134.8,345.2 129.1,285.9 91.2,240.0 129.1,194.1 134.8,134.8 194.1,129.1" fill="rgba(247,205,76,.05)" stroke="rgba(255,226,154,.4)" stroke-width="1"/><circle cx="240.0" cy="240.0" r="232.79999999999998" fill="none" stroke="rgba(233,185,90,.35)" stroke-width=".8" stroke-dasharray="2 8"/></svg>
+<div class="hz-float"><svg class="hz-cres" viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="hzcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset=".55" stop-color="#f3cf7e"/><stop offset="1" stop-color="#c8913a"/></linearGradient><mask id="hzcm" maskUnits="userSpaceOnUse" x="-240" y="-240" width="720" height="720"><rect x="-240" y="-240" width="720" height="720" fill="#fff"/><circle cx="168.0" cy="100.8" r="103.2" fill="#000"/></mask></defs><g transform="translate(17.2 0.0)"><circle cx="120.0" cy="120.0" r="110.4" fill="url(#hzcg)" mask="url(#hzcm)"/></g></svg>
+<svg class="hz-spark" viewBox="-16 -16 32 32" aria-hidden="true"><path d="M0 -16 L4 -4 L16 0 L4 4 L0 16 L-4 4 L-16 0 L-4 -4Z" fill="#fff3c4"/></svg></div></div>
+<div id="hzShaft"></div>
 <svg id="hzS1" viewBox="0 0 1000 110" preserveAspectRatio="none"><path d="M0 110 L0 31 Q27.5 -18.5 55 31 L55 31 L55 59 L69.0 59 L69.0 25 L72.0 13 L75.0 25 L75.0 59 L89 59 L89 41 L115.0 41 L115.0 7 L118.0 -5 L121.0 7 L121.0 41 L147 41 L147 31 L208 31 L208 25 L244 25 L244 60 Q270.5 12.299999999999997 297 60 L297 60 L297 63 Q311.5 36.9 326 63 L326 63 L326 66 L354.5 66 L354.5 32 L357.5 20 L360.5 32 L360.5 66 L389 66 L389 52 Q405.0 23.2 421 52 L421 52 L421 24 L461 24 L461 57 Q482.5 18.299999999999997 504 57 L504 57 L504 68 Q527.5 25.699999999999996 551 68 L551 68 L551 44 Q564.0 20.599999999999998 577 44 L577 44 L577 39 Q602.0 -6.0 627 39 L627 39 L627 43 L668 43 L668 70 Q700.0 12.399999999999999 732 70 L732 70 L732 58 L760.5 58 L760.5 24 L763.5 12 L766.5 24 L766.5 58 L795 58 L795 65 Q808.0 41.599999999999994 821 65 L821 65 L821 38 Q834.5 13.7 848 38 L848 38 L848 36 L873.5 36 L873.5 2 L876.5 -10 L879.5 2 L879.5 36 L905 36 L905 58 L927.5 58 L927.5 24 L930.5 12 L933.5 24 L933.5 58 L956 58 L956 61 Q987.5 4.299999999999997 1019 61 L1019 61 L1000 110 L1000 510 L0 510 Z" fill="#0b1233"/></svg>
 <svg id="hzS2" viewBox="0 0 1000 150" preserveAspectRatio="none"><path d="M0 150 L0 45 L42 45 L42 87 L101 87 L101 84 L118.5 84 L118.5 50 L121.5 38 L124.5 50 L124.5 84 L142 84 L142 59 Q170.0 8.600000000000001 198 59 L198 59 L198 59 Q214.0 30.2 230 59 L230 59 L230 38 Q249.5 2.8999999999999986 269 38 L269 38 L269 70 L291.0 70 L291.0 36 L294.0 24 L297.0 36 L297.0 70 L319 70 L319 74 Q346.0 25.4 373 74 L373 74 L373 64 L399 64 L399 69 Q417.0 36.6 435 69 L435 69 L435 21 L473 21 L473 65 L510 65 L510 88 Q532.5 47.5 555 88 L555 88 L555 72 Q573.0 39.6 591 72 L591 72 L591 52 L638 52 L638 47 Q670.0 -10.600000000000001 702 47 L702 47 L702 51 L723.0 51 L723.0 17 L726.0 5 L729.0 17 L729.0 51 L750 51 L750 30 L775.0 30 L775.0 -4 L778.0 -16 L781.0 -4 L781.0 30 L806 30 L806 45 L816.5 45 L816.5 11 L819.5 -1 L822.5 11 L822.5 45 L833 45 L833 44 Q859.0 -2.8000000000000043 885 44 L885 44 L885 33 Q898.0 9.599999999999998 911 33 L911 33 L911 65 Q929.5 31.699999999999996 948 65 L948 65 L948 31 Q968.5 -5.899999999999999 989 31 L989 31 L989 23 Q1013.0 -20.200000000000003 1037 23 L1037 23 L1000 150 L1000 550 L0 550 Z" fill="#04060f"/></svg>
 <div class="fade"></div></div>
@@ -1135,6 +1156,7 @@ function hzUpdate(){
     m.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px) scale(${(.92+.2*Math.sin(Math.PI*u)).toFixed(2)})`;m.style.opacity='.9';
     s1.style.transform=`translateX(${-100-i*26}px)`;s2.style.transform=`translateX(${-60-i*50}px)`;
   }
+  {const sh=$('#hzShaft');if(sh){const mt=m.style.transform.match(/translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/);if(mt){const cx=+mt[1]+sz/2,cy=+mt[2]+sz/2,w=Math.round(sz*2.3);sh.style.width=w+'px';sh.style.height=Math.max(100,H-cy)+'px';sh.style.transform=`translate(${Math.round(cx-w/2)}px,${Math.round(cy)}px)`;sh.style.opacity=m.style.opacity>.5?'':'.5'}}}
   const tag=story&&story.id;hzPal(story,p=>{if(p&&t&&(HZ.play?HZ.play.id:(HZ.seq[HZ.idx]||{}).id)===tag){t.style.setProperty('--tw',p[0]);t.style.setProperty('--tc',p[1])}});
 }
 addEventListener('resize',()=>{try{hzUpdate()}catch(e){}});
