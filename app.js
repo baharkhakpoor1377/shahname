@@ -499,6 +499,64 @@ body{overflow-x:clip}
   .tab.on,#story.open,.ab>*,.halo{animation:none}
   #story.playing .play{animation:none}
 }
+
+/* ===== play screen + horizon (moon & skyline) ===== */
+@property --tw{syntax:'<color>';inherits:false;initial-value:rgba(194,103,45,.4)}
+@property --tc{syntax:'<color>';inherits:false;initial-value:rgba(20,101,85,.4)}
+@keyframes pvrot{to{transform:rotate(360deg)}}
+@keyframes pvbob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+#horizon{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#horizon .tint{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 26%,var(--tw) 0%,transparent 62%),radial-gradient(ellipse at 15% 88%,var(--tc) 0%,transparent 62%);transition:--tw 1.8s,--tc 1.8s}
+#horizon .moon{position:absolute;left:0;top:0;width:var(--ms,230px);height:var(--ms,230px);transition:transform 2s cubic-bezier(.2,.7,.2,1),opacity 2s;will-change:transform}
+#horizon .moon .glow2{position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(circle,rgba(194,103,45,.55),transparent 68%);animation:breathe 5s ease-in-out infinite}
+#horizon .moon .disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 36% 34%,#fff1c9 0%,#f0cd82 45%,#d9a24a 100%);box-shadow:inset -8% -6% 17% rgba(150,90,20,.45)}
+#horizon .moon .disc i{position:absolute;border-radius:50%;background:rgba(160,100,30,.24)}
+#horizon svg{position:absolute;left:0;bottom:0;width:max(1000px,140vw);transition:transform 2s cubic-bezier(.2,.7,.2,1);will-change:transform}
+#hzS1{height:110px;overflow:visible}#hzS2{height:150px;overflow:visible}
+#horizon .fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,10,31,.35),rgba(5,10,31,0) 40%,rgba(5,10,31,.2))}
+body.svo #horizon .fade{background:linear-gradient(180deg,rgba(5,10,31,.2),rgba(5,10,31,.5) 55%,rgba(5,10,31,.8))}
+#story.open{background:transparent}
+.pv{position:relative;max-width:560px;margin:0 auto;padding:0 0 calc(130px + var(--sb))}
+.pv-nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(var(--st) + 8px) var(--gut) 16px;background:linear-gradient(180deg,rgba(5,10,31,.96) 55%,rgba(5,10,31,0))}
+.pv-nav .back{margin:0;font-size:14px;color:var(--ink);border:1.5px solid rgba(233,185,90,.8);border-radius:999px;padding:8px 16px;background:rgba(5,10,31,.45)}
+.pv-now{text-align:center;font-size:13px;line-height:1.35;color:#cdd7f2}
+.pv-now b{display:block;font-size:14px;font-weight:800;color:#f1e6c8}
+.pv-fav{position:static!important;width:42px;height:42px;color:var(--gold);background:rgba(8,14,36,.55);backdrop-filter:blur(6px)}
+.pv-fav.on{color:#ff7a9c}
+.pv-stage{position:relative;width:min(360px,92vw);aspect-ratio:1;margin:6px auto 0}
+.pv-stage>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pv-ring{transform:scaleX(-1) rotate(-90deg);z-index:6}
+.pv-orb{inset:-5.5%!important;width:111%!important;height:111%!important;animation:pvrot 70s linear infinite;z-index:5}
+.pv-dot{position:absolute;inset:0;z-index:7;pointer-events:none}
+.pv-dot i{position:absolute;left:50%;top:.8%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff6dc;box-shadow:0 0 12px #ffe29a,0 0 26px #e9b95a}
+.pv-disc{position:absolute;inset:11.1%;border-radius:50%;overflow:hidden;border:0;padding:0;z-index:6;background:#0a1030;box-shadow:0 20px 50px rgba(0,0,0,.7);animation:pvrot 30s linear infinite;animation-play-state:paused}
+#story.playing .pv-disc{animation-play-state:running}
+.pv-disc #svArt{position:absolute;inset:0}
+.pv-disc #svArt>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pv-disc::after{content:"";position:absolute;left:50%;top:50%;width:8%;aspect-ratio:1;margin:-4% 0 0 -4%;border-radius:50%;background:#0a1030;box-shadow:0 0 0 2px rgba(233,185,90,.9)}
+.pv-title{font-family:'Noto Nastaliq Urdu','Vazirmatn',serif;font-size:clamp(28px,8vw,34px);font-weight:700;line-height:1.9;text-align:center;margin:14px 20px 0;background:linear-gradient(180deg,#fff2c4,#e8c46e 55%,#b8801f);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 14px rgba(0,0,0,.8))}
+.pv .sv-sub{text-align:center;margin-top:-6px}
+.pv-pl{margin:14px max(30px,var(--gut)) 0}
+.pv-pl .seek{padding:0}
+.pv-pl #wvc{display:block;width:100%;height:34px;margin:0}
+.pv-pl .times{direction:rtl;margin-top:2px}
+.pv-pl .ctrls{display:flex;justify-content:center;align-items:center;gap:26px;margin-top:14px;direction:ltr}
+.sb{position:relative;display:grid;place-items:center;border:0;border-radius:50%;background:#0e163a;color:#e6edff;box-shadow:none}
+.sb::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--a),transparent 0 50%,rgba(247,205,76,.95) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;animation:spin 3.4s linear infinite}
+#story .pv .rbtn.sb{width:52px;height:52px;background:#0e163a}
+#story .pv .play.sb{width:76px;height:76px;background:#0e163a;color:#f7cd4c;-webkit-backdrop-filter:none;backdrop-filter:none}
+.pv-hint{text-align:center;margin:22px 0 0;font-size:13px;font-weight:600;color:#d8cfb6}
+.pv-hint svg{display:block;margin:2px auto 0;animation:pvbob 1.8s ease-in-out infinite}
+.pv .sv-add{text-align:center;margin:10px 26px 0}
+.pv-text{margin:34px max(26px,var(--gut)) 0;position:relative}
+.pv-text .gline{margin:0 auto 20px}
+#svText{font-size:16px;line-height:2.2;font-weight:300;color:#d8e0f6;text-align:right;white-space:pre-line}
+#svText .w{transition:color .35s,text-shadow .35s}
+#svText .w.sp{color:#f7cd4c}
+#svText .w.cur{color:#fff0b3;text-shadow:0 0 16px rgba(255,240,179,.85)}
+@media (min-width:900px){.pv-nav{background:none}}
+@media (prefers-reduced-motion:reduce){.pv-disc,.pv-orb,.sb::before,.pv-hint svg{animation:none}}
+
 `;
 
 /* ================= markup ================= */
@@ -506,6 +564,11 @@ const SHELL=`
 <div class="glow"></div>
 <div id="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <canvas id="sky"></canvas>
+<div id="horizon" aria-hidden="true"><div class="tint"></div>
+<div class="moon" id="hzMoon"><div class="glow2"></div><div class="disc"><i style="left:20%;top:27%;width:15%;height:15%"></i><i style="left:57%;top:47%;width:23%;height:23%"></i></div></div>
+<svg id="hzS1" viewBox="0 0 1000 110" preserveAspectRatio="none"><path d="M0 110 L0 31 Q27.5 -18.5 55 31 L55 31 L55 59 L69.0 59 L69.0 25 L72.0 13 L75.0 25 L75.0 59 L89 59 L89 41 L115.0 41 L115.0 7 L118.0 -5 L121.0 7 L121.0 41 L147 41 L147 31 L208 31 L208 25 L244 25 L244 60 Q270.5 12.299999999999997 297 60 L297 60 L297 63 Q311.5 36.9 326 63 L326 63 L326 66 L354.5 66 L354.5 32 L357.5 20 L360.5 32 L360.5 66 L389 66 L389 52 Q405.0 23.2 421 52 L421 52 L421 24 L461 24 L461 57 Q482.5 18.299999999999997 504 57 L504 57 L504 68 Q527.5 25.699999999999996 551 68 L551 68 L551 44 Q564.0 20.599999999999998 577 44 L577 44 L577 39 Q602.0 -6.0 627 39 L627 39 L627 43 L668 43 L668 70 Q700.0 12.399999999999999 732 70 L732 70 L732 58 L760.5 58 L760.5 24 L763.5 12 L766.5 24 L766.5 58 L795 58 L795 65 Q808.0 41.599999999999994 821 65 L821 65 L821 38 Q834.5 13.7 848 38 L848 38 L848 36 L873.5 36 L873.5 2 L876.5 -10 L879.5 2 L879.5 36 L905 36 L905 58 L927.5 58 L927.5 24 L930.5 12 L933.5 24 L933.5 58 L956 58 L956 61 Q987.5 4.299999999999997 1019 61 L1019 61 L1000 110 L1000 510 L0 510 Z" fill="#0b1233"/></svg>
+<svg id="hzS2" viewBox="0 0 1000 150" preserveAspectRatio="none"><path d="M0 150 L0 45 L42 45 L42 87 L101 87 L101 84 L118.5 84 L118.5 50 L121.5 38 L124.5 50 L124.5 84 L142 84 L142 59 Q170.0 8.600000000000001 198 59 L198 59 L198 59 Q214.0 30.2 230 59 L230 59 L230 38 Q249.5 2.8999999999999986 269 38 L269 38 L269 70 L291.0 70 L291.0 36 L294.0 24 L297.0 36 L297.0 70 L319 70 L319 74 Q346.0 25.4 373 74 L373 74 L373 64 L399 64 L399 69 Q417.0 36.6 435 69 L435 69 L435 21 L473 21 L473 65 L510 65 L510 88 Q532.5 47.5 555 88 L555 88 L555 72 Q573.0 39.6 591 72 L591 72 L591 52 L638 52 L638 47 Q670.0 -10.600000000000001 702 47 L702 47 L702 51 L723.0 51 L723.0 17 L726.0 5 L729.0 17 L729.0 51 L750 51 L750 30 L775.0 30 L775.0 -4 L778.0 -16 L781.0 -4 L781.0 30 L806 30 L806 45 L816.5 45 L816.5 11 L819.5 -1 L822.5 11 L822.5 45 L833 45 L833 44 Q859.0 -2.8000000000000043 885 44 L885 44 L885 33 Q898.0 9.599999999999998 911 33 L911 33 L911 65 Q929.5 31.699999999999996 948 65 L948 65 L948 31 Q968.5 -5.899999999999999 989 31 L989 31 L989 23 Q1013.0 -20.200000000000003 1037 23 L1037 23 L1000 150 L1000 550 L0 550 Z" fill="#04060f"/></svg>
+<div class="fade"></div></div>
 
 <div id="ent">
   <div class="bg" id="entBg"></div>
@@ -577,26 +640,33 @@ const SHELL=`
 </main>
 
 <section id="story">
-  <div class="svw">
-    <a class="back sv-back" id="svBack" href="#stories"><span data-ic="arrowR"></span><span>بازگشت</span></a>
-    <div class="sv-cover cover ring" id="svCover">
-      <div id="svArt" style="position:absolute;inset:0"></div>
-      <i class="cgrad"></i>
-      <button class="round sv-close" id="svClose" aria-label="بستن"></button>
-      <button class="round sv-fav" id="svFav" aria-label="مورد علاقه"></button>
-      <div class="ctt"><h1 id="svTitle"></h1><i class="gline"></i><div class="sv-sub" id="svInfo"></div></div>
+  <div class="pv">
+    <div class="pv-nav">
+      <a class="back" id="svBack" href="#stories"><span data-ic="arrowR"></span><span>بازگشت</span></a>
+      <div class="pv-now">در حال پخش<b id="svNo"></b></div>
+      <button class="round pv-fav" id="svFav" aria-label="مورد علاقه"></button>
     </div>
-    <div class="player" id="player">
+    <div class="pv-stage" id="svCover">
+      <svg class="pv-orb" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="197" fill="none" stroke="rgba(233,185,90,.45)" stroke-width=".6" stroke-dasharray="3 7"/></svg>
+      <svg class="pv-ring" viewBox="0 0 360 360" aria-hidden="true"><circle cx="180" cy="180" r="177" fill="none" stroke="rgba(241,230,200,.28)" stroke-width="1"/><circle id="svRing" cx="180" cy="180" r="177" fill="none" stroke="#ffe29a" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1112.1" stroke-dashoffset="1112.1"/></svg>
+      <div class="pv-dot" id="svDot"><i></i></div>
+      <button class="pv-disc" id="svDisc" type="button" aria-label="پخش یا توقف"><div id="svArt"></div></button>
+    </div>
+    <h1 class="pv-title" id="svTitle"></h1>
+    <div class="sv-sub" id="svInfo"></div>
+    <div class="pv-pl" id="player">
       <div class="seek" id="seek"><canvas id="wvc"></canvas></div>
       <div class="times"><span id="tCur">۰۰:۰۰</span><span id="svNote"></span><span id="tDur">۰۰:۰۰</span></div>
       <div class="ctrls">
-        <button class="rbtn" id="svRew" aria-label="۱۵ ثانیه عقب"></button>
-        <button class="play ring gold" id="svPlay" aria-label="پخش"></button>
-        <button class="rbtn" id="svFwd" aria-label="۱۵ ثانیه جلو"></button>
+        <button class="rbtn sb" id="svRew" aria-label="۱۵ ثانیه عقب"></button>
+        <button class="play sb" id="svPlay" aria-label="پخش"></button>
+        <button class="rbtn sb" id="svFwd" aria-label="۱۵ ثانیه جلو"></button>
       </div>
     </div>
     <a class="sv-add" id="svAdd" href="#studio" hidden>افزودن صدای این قصه</a>
-    <div class="sumcard glass" id="svTextCard" hidden><h4>متن قصه</h4><p id="svText" style="white-space:pre-line"></p></div>
+    <div class="pv-hint" id="svHint" hidden>برای خواندن متن بکشید<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#e9b95a" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="pv-text" id="svTextCard" hidden><i class="gline"></i><div id="svText"></div></div>
+    <button id="svClose" hidden aria-hidden="true" tabindex="-1"></button>
   </div>
 </section>
 
@@ -1003,7 +1073,7 @@ function renderPager(){
     +(seq.length>1?'<button class="pnav l" type="button" aria-label="بعدی"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="pnav r" type="button" aria-label="قبلی"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>':'');
   $('#grid').innerHTML=older.map(s=>`<a class="gi" href="#story-${s.id}"><div class="cover ring">${coverHTML(s)}<i class="cgrad"></i><span class="num">${fa(s.id)}</span>${(t=>t?`<span class="chip">${t}</span>`:'')(lenText(s).replace('قصه کوتاه','').replace('·','').trim())}<div class="gt">${esc(s.title)}</div></div>
     <div class="bar"><b style="width:${barW(s.id)}%"></b></div><div class="lbl">${label(s.id)}</div></a>`).join('');
-  idx=0;const sec=$('#grid').previousElementSibling;if(sec&&sec.classList.contains('sec'))sec.hidden=!older.length;
+  HZ.seq=seq;idx=0;const sec=$('#grid').previousElementSibling;if(sec&&sec.classList.contains('sec'))sec.hidden=!older.length;
   pager.scrollTo({left:0,behavior:'instant'});initGridNav();setCur(0);
 }
 
@@ -1021,11 +1091,46 @@ function initGridNav(){
   g.addEventListener('dragstart',e=>e.preventDefault());
 }
 
+
+/* ===== horizon: moon + skyline follow the story you are looking at ===== */
+const HZ={seq:[],idx:0,play:null,pal:new Map()};
+function hzCoverSrc(s){if(!s||!s.cover)return null;return /\.[a-z0-9]+$/i.test(s.cover)?s.cover.split('/').map(encodeURIComponent).join('/'):'/_blob/'+s.cover}
+function hzPal(s,cb){
+  if(!s){cb(null);return}
+  if(HZ.pal.has(s.id)){cb(HZ.pal.get(s.id));return}
+  const src=hzCoverSrc(s),def=['rgba(194,103,45,.4)','rgba(20,101,85,.4)'];
+  if(!src){HZ.pal.set(s.id,def);cb(def);return}
+  const im=new Image();im.onload=()=>{
+    try{const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d');x.drawImage(im,0,0,24,24);const d=x.getImageData(0,0,24,24).data;
+      let bw=null,bc=null,sw=0,sc=0;
+      for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b),v=mx/255,sa=mx?(mx-mn)/mx:0,sc_=sa*v*(v>.25?1:.2);
+        if(r>=b){if(sc_>sw){sw=sc_;bw=[r,g,b]}}else if(sc_>sc){sc=sc_;bc=[r,g,b]}}
+      const f=a=>a?`rgba(${a[0]},${a[1]},${a[2]},.4)`:null;
+      const p=[f(bw)||def[0],f(bc)||def[1]];HZ.pal.set(s.id,p);cb(p)}catch(e){HZ.pal.set(s.id,def);cb(def)}};
+  im.onerror=()=>{HZ.pal.set(s.id,def);cb(def)};im.src=src;
+}
+function hzUpdate(){
+  const m=$('#hzMoon'),s1=$('#hzS1'),s2=$('#hzS2'),t=document.querySelector('#horizon .tint');if(!m||!s1)return;
+  const W=innerWidth,H=innerHeight,sz=Math.round(Math.min(260,Math.max(170,W*.46)));m.style.setProperty('--ms',sz+'px');
+  let story,i=HZ.idx,n=Math.max(1,HZ.seq.length);
+  if(HZ.play){story=HZ.play;
+    m.style.transform=`translate(${Math.round(W*.5-sz*1.1)}px,${Math.round(-sz*.22)}px) scale(1.15)`;m.style.opacity='.38';
+    s1.style.transform='translateX(-120px)';s2.style.transform='translateX(-200px)';
+  }else{story=HZ.seq[i];const u=n>1?i/(n-1):.5;
+    const x=W*(.8-.6*u)-sz/2,y=H*(.30-.17*Math.sin(Math.PI*u))-sz/2+20;
+    m.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px) scale(${(.92+.2*Math.sin(Math.PI*u)).toFixed(2)})`;m.style.opacity='.9';
+    s1.style.transform=`translateX(${-100-i*26}px)`;s2.style.transform=`translateX(${-60-i*50}px)`;
+  }
+  const tag=story&&story.id;hzPal(story,p=>{if(p&&t&&(HZ.play?HZ.play.id:(HZ.seq[HZ.idx]||{}).id)===tag){t.style.setProperty('--tw',p[0]);t.style.setProperty('--tc',p[1])}});
+}
+addEventListener('resize',()=>{try{hzUpdate()}catch(e){}});
+
 /* hero carousel: swipe on phones (scroll-snap), coverflow on desktop */
 let pcur=0;const DESK=matchMedia('(min-width:900px)');DESK.addEventListener&&DESK.addEventListener('change',()=>{try{renderPager()}catch(e){}});
 function setCur(i){const sl=[...pager.querySelectorAll('.slide')];if(!sl.length)return;pcur=Math.max(0,Math.min(sl.length-1,i));
   sl.forEach((el,j)=>{el.dataset.k=Math.max(-3,Math.min(3,j-pcur))});
-  const l=pager.querySelector('.pnav.l'),r=pager.querySelector('.pnav.r');if(l)l.disabled=pcur>=sl.length-1;if(r)r.disabled=pcur<=0}
+  const l=pager.querySelector('.pnav.l'),r=pager.querySelector('.pnav.r');if(l)l.disabled=pcur>=sl.length-1;if(r)r.disabled=pcur<=0;HZ.idx=pcur;try{hzUpdate()}catch(e){}}
+{let hzr=0;pager.addEventListener('scroll',()=>{if(DESK.matches||hzr)return;hzr=requestAnimationFrame(()=>{hzr=0;const sl=[...pager.querySelectorAll('.slide')];if(!sl.length)return;const pr=pager.getBoundingClientRect(),cx=pr.left+pr.width/2;let b=0,bd=1e9;sl.forEach((el,k)=>{const r=el.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-cx);if(d<bd){bd=d;b=k}});if(b!==HZ.idx){HZ.idx=b;pcur=b;try{hzUpdate()}catch(e){}}})},{passive:true})}
 pager.addEventListener('click',e=>{if(!DESK.matches)return;
   if(pager.dataset.moved){e.preventDefault();return}
   const nb=e.target.closest('.pnav');if(nb){setCur(pcur+(nb.classList.contains('l')?1:-1));return}
@@ -1591,24 +1696,36 @@ function wvDraw(){
   if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
   const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
   const pl=$('#story').classList.contains('playing');
-  WV.amp+=((pl?1:.16)-WV.amp)*.06;WV.t+=pl?.045:.008;
-  const px=w*(1-WV.k),mid=h/2;
-  for(let i=0;i<WCOL.length;i++){
-    const f=.014+i*.006+(WV.seed%3)*.0012,ph=WV.t*(1+i*.35)*(i%2?-1:1)+i*1.7+WV.seed;
-    const path=new Path2D();
-    for(let x=0;x<=w;x+=2){
-      const env=Math.pow(Math.sin(Math.PI*x/w),.8);
-      const y=mid+Math.sin(x*f*2+ph)*(h*.36*WV.amp*env)*(1-i*.17)+Math.sin(x*f*5-ph*1.3)*(h*.1*WV.amp*env);
-      x?path.lineTo(x,y):path.moveTo(x,y);
-    }
-    g.lineWidth=2.2-i*.2;g.lineCap='round';g.strokeStyle=WCOL[i];
-    g.save();g.beginPath();g.rect(0,0,px,h);g.clip();g.globalAlpha=.4;g.stroke(path);g.restore();
-    g.save();g.beginPath();g.rect(px,0,w-px,h);g.clip();g.globalAlpha=.95;g.shadowColor=WCOL[i];g.shadowBlur=8;g.stroke(path);g.restore();
+  WV.amp+=((pl?1:.2)-WV.amp)*.06;WV.t+=pl?.045:.008;
+  const N=Math.max(24,Math.floor(w/6.4)),bw=2.5,gap=N>1?(w-N*bw)/(N-1):0,sd=WV.seed%7;
+  for(let i=0;i<N;i++){          /* i=0 is the right-most bar: the story fills right to left */
+    const base=.2+.5*Math.abs(Math.sin(i*.9+sd)*Math.cos(i*.37+1))+.12*Math.abs(Math.sin(i*2.3+sd));
+    const bh=Math.max(4,h*Math.min(1,base*(1+.22*WV.amp*Math.sin(WV.t*6+i*.6))));
+    const x=w-bw-i*(bw+gap),done=(i+.5)/N<=WV.k;
+    g.fillStyle=done?'#f7cd4c':'rgba(205,215,242,.3)';
+    g.beginPath();g.roundRect?g.roundRect(x,(h-bh)/2,bw,bh,1.2):g.rect(x,(h-bh)/2,bw,bh);g.fill();
   }
-  if($('#story').classList.contains('has-aud')){g.fillStyle='#fff';g.shadowColor='#8fd3ff';g.shadowBlur=12;g.beginPath();g.arc(px,mid,4.5,0,7);g.fill();g.shadowBlur=0;g.fillRect(px-.75,6,1.5,h-12)}
   requestAnimationFrame(wvDraw);
 }
 function wvStart(){if(!WV.on){WV.on=true;requestAnimationFrame(wvDraw)}}
+const PV={spans:[],cum:[],tot:1,last:-2};
+function pvBuild(txt){
+  const box=$('#svText');PV.spans=[];PV.cum=[];PV.last=-2;
+  const parts=String(txt||'').split(/(\s+)/);let tot=0,h='';
+  parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){h+=p}else{h+='<span class="w">'+esc(p)+'</span>';tot+=p.length+1;PV.cum.push(tot)}});
+  box.innerHTML=h;PV.spans=[...box.querySelectorAll('.w')];PV.tot=tot||1;
+}
+function pvUpdate(k,pos,dur){
+  const ring=$('#svRing'),dot=$('#svDot');
+  if(ring)ring.style.strokeDashoffset=(1112.1*(1-k)).toFixed(1);
+  if(dot)dot.style.transform='rotate('+(-k*360).toFixed(2)+'deg)';
+  const n=PV.spans.length;if(!n)return;
+  let cw=-1;if(k>=.999)cw=n;else if(k>0){const t=k*PV.tot;cw=0;while(cw<n-1&&PV.cum[cw]<t)cw++}
+  if(cw===PV.last)return;
+  const full=PV.last<-1||Math.abs(cw-PV.last)>40,from=full?0:Math.max(0,Math.min(PV.last,cw)-1),to=full?n-1:Math.min(n-1,Math.max(PV.last,cw)+1);
+  for(let i=from;i<=to;i++){const el=PV.spans[i],c=i<cw?'w sp':(i===cw?'w cur':'w');if(el.className!==c)el.className=c}
+  PV.last=cw;
+}
 function svUI(){
   const s=STORIES.find(x=>x.id===cur);if(!s)return;
   const has=hasAudio(cur),btn=$('#svPlay');
@@ -1626,7 +1743,7 @@ function svUI(){
   if(loaded===cur&&isFinite(aud.duration)&&aud.duration>0){pos=aud.currentTime;dur=aud.duration}
   if(p.done&&!playing()&&loaded!==cur)pos=dur;
   const k=dur?Math.min(1,pos/dur):0;
-  WV.k=k;
+  WV.k=k;pvUpdate(k,pos,dur);
   $('#tCur').textContent=fmt(pos);$('#tDur').textContent=fmt(dur);
 }
 function openStory(id){
@@ -1637,14 +1754,16 @@ function openStory(id){
   $('#svTitle').textContent=s.title;
   buildWave(s.id);
   $('#svInfo').textContent='با صدای '+((STATE.writer&&STATE.writer.name)||'معصومه راستی')+' · '+lenText(s);
-  $('#svText').textContent=s.text||'';$('#svTextCard').hidden=!(s.text&&s.text.trim());
+  pvBuild(s.text||'');{const has=!!(s.text&&s.text.trim());$('#svTextCard').hidden=!has;$('#svHint').hidden=!has}
+  $('#svNo').textContent=s.id>1?'فصل '+fa(s.id):'مقدمه';
+  HZ.play=s;hzUpdate();
   $('#story').classList.add('open');$('#story').scrollTop=0;document.body.classList.add('svo');
   svUI();
 }
 function closeStory(){
   if(!$('#story').classList.contains('open'))return;
   if(loaded!=null){if(!aud.paused)aud.pause();saveProg(true)}
-  $('#story').classList.remove('open');document.body.classList.remove('svo');
+  $('#story').classList.remove('open');document.body.classList.remove('svo');HZ.play=null;hzUpdate();
 }
 function saveProg(force){
   if(loaded==null||!isFinite(aud.duration)||!aud.duration)return;
@@ -1687,6 +1806,7 @@ $('#svPlay').onclick=async()=>{
     aud.play().catch(()=>{});
   }catch(e){loadingAud=false;loaded=null;svUI();toast('بارگذاری صدا انجام نشد. دوباره تلاش کنید.')}
 };
+$('#svDisc').onclick=()=>$('#svPlay').click();
 $('#svFav').onclick=()=>{toggleFav(cur);svUI()};
 $('#svClose').onclick=()=>{location.hash='#'+lastTab};
 $('#svBack').onclick=e=>{e.preventDefault();location.hash='#'+lastTab};
