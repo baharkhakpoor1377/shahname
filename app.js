@@ -641,6 +641,24 @@ body.svo #horizon #hzShaft{opacity:.35}
 .vs-o:disabled:not(.ok):not(.no){opacity:.55}
 @keyframes gmshake{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
 
+
+/* games path */
+.gp{position:relative;max-width:430px;margin:0 auto;aspect-ratio:430/600}
+.gp>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gp-n{position:absolute;transform:translate(-50%,-50%);width:24%;aspect-ratio:1;border-radius:50%;padding:0;border:0;overflow:hidden;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gp-n.on{box-shadow:0 0 0 2px #0a1030,0 0 0 3.5px #f7cd4c,0 0 34px rgba(247,205,76,.55);animation:gpp 4s ease-in-out infinite}
+.gp-n.on img,.gp-n.on svg{width:100%;height:100%;object-fit:cover;display:block}
+.gp-n.lock{display:grid;place-items:center;background:rgba(14,22,58,.8);box-shadow:inset 0 0 0 1.2px rgba(141,155,191,.5);color:#8d9bbf;width:18%}
+.gp-t{position:absolute;transform:translateY(-50%);width:44%;direction:rtl}
+.gp-t b{display:block;font-size:15px;font-weight:800;line-height:1.5;color:#8d9bbf}
+.gp-t span{display:block;font-size:12px;color:#6f7ca0;margin-top:2px;line-height:1.6}
+.gp-t.on{cursor:pointer}.gp-t.on b{color:#f6ecd0}.gp-t.on span{color:#b9c4e4}
+.gp-t em{display:block;font-style:normal;font-size:12px;font-weight:800;color:#fff0b3;margin-top:5px}
+@keyframes gpp{50%{box-shadow:0 0 0 2px #0a1030,0 0 0 3.5px #f7cd4c,0 0 46px rgba(247,205,76,.75)}}
+@media (prefers-reduced-motion:reduce){.gp-n.on{animation:none}}
+#tab-games .head{display:flex;align-items:center;justify-content:space-between}
+#tab-games .head p{margin:0;padding:7px 14px;border-radius:999px;background:rgba(14,22,58,.7);box-shadow:inset 0 0 0 1px rgba(233,185,90,.45);font-weight:800;font-size:14px;color:#fff0b3}
+
 `;
 
 /* ================= markup ================= */
@@ -693,7 +711,7 @@ const SHELL=`
   </div></section>
 
   <section class="tab" id="tab-games"><div class="wrap">
-    <div class="head"><h1>بازی‌ها</h1><p id="gmSub"></p></div>
+    <div class="head"><h1>راه ستاره‌ها</h1><p id="gmSub"></p></div>
     <div id="gmBody"></div>
   </div></section>
 
@@ -2052,16 +2070,22 @@ const POEMS=[
 ];
 
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const gStars=()=>store.get('ta_stars',0), gAdd=n=>{store.set('ta_stars',gStars()+n);const e=$('#gmSub');if(e)e.textContent='★ '+fa(gStars())+' ستاره'};
+const gStars=()=>store.get('ta_stars',0), gAdd=(n,g)=>{store.set('ta_stars',gStars()+n);if(g){const o=store.get('ta_gs',{});o[g]=(o[g]||0)+n;store.set('ta_gs',o)}const e=$('#gmSub');if(e)e.textContent='★ '+fa(gStars())+' ستاره'};
 let gmTimer=0;
 function renderGames(){
   clearTimeout(gmTimer);
   $('#gmSub').textContent='★ '+fa(gStars())+' ستاره';
-  const c=STORIES.filter(s=>s.cover||s.art);
-  const a=c[0],b=c[Math.min(1,c.length-1)];
-  const hub=(id,s,t,d)=>`<div class="row ring gm-hub" data-g="${id}"><div class="cover">${s?coverHTML(s):''}</div><div class="info"><h3>${t}</h3><div class="len">${d}</div></div><span class="gm-go">${ic(P.game,22,'currentColor')}</span></div>`;
-  $('#gmBody').innerHTML='<div class="rows">'+hub('match',a,'جفت‌یابی','قصه‌ها را دوتا دوتا پیدا کن')+hub('verse',b,'مصراع دوم را پیدا کن','شعر فردوسی، شاهنامه')+'</div>';
-  $$('#gmBody .gm-hub').forEach(r=>r.onclick=()=>r.dataset.g==='match'?gmMatch():gmVerse());
+  const h=$('#tab-games h1');if(h)h.textContent='راه ستاره‌ها';
+  const c=STORIES.filter(s=>s.cover||s.art),gs=store.get('ta_gs',{});
+  const P4=[[300,70],[130,230],[300,400],[150,550]];
+  const d='M'+P4[0].join(' ')+' '+P4.slice(1).map((q,i)=>{const p=P4[i],m=(p[1]+q[1])/2;return `C ${p[0]} ${m} ${q[0]} ${m} ${q[0]} ${q[1]}`}).join(' ');
+  const N=[{g:'match',s:c[0],t:'جفت‌یابی',d:'قصه‌ها را دوتا دوتا پیدا کن'},{g:'verse',s:c[Math.min(1,c.length-1)],t:'مصراع دوم را پیدا کن',d:'شعر فردوسی، شاهنامه'},{t:'بازی تازه',d:'با ۲۰ ستاره باز می‌شود'},{t:'بازی تازه',d:'به‌زودی'}];
+  $('#gmBody').innerHTML=`<div class="gp"><svg viewBox="0 0 430 600" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="rgba(247,205,76,.55)" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12" vector-effect="non-scaling-stroke"/></svg>`+N.map((n,i)=>{
+    const x=P4[i][0]/430*100,y=P4[i][1]/600*100,r=x>50,on=!!n.g,k=on?(gs[n.g]||0):0;
+    const node=on?`<button class="gp-n on" data-g="${n.g}" style="left:${x}%;top:${y}%" aria-label="${n.t}">${n.s?coverHTML(n.s):''}</button>`:`<div class="gp-n lock" style="left:${x}%;top:${y}%">${ic('<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/>',26)}</div>`;
+    const tx=`<div class="gp-t${on?' on':''}" data-g="${n.g||''}" style="top:${y}%;${r?`right:${100-x+15}%;text-align:left`:`left:${x+15}%;text-align:right`}"><b>${n.t}</b><span>${n.d}</span>${on?`<em>★ ${fa(k)}</em>`:''}</div>`;
+    return node+tx}).join('')+'</div>';
+  $$('#gmBody [data-g]').forEach(e=>{if(e.dataset.g)e.onclick=()=>e.dataset.g==='match'?gmMatch():gmVerse()});
 }
 function gmShell(title,sub,inner){
   $('#gmBody').innerHTML=`<button class="gm-back ring gold" id="gmBack">بازگشت ←</button><div class="gm-title"><h2>${title}</h2><p>${sub}</p></div>${inner}`;
@@ -2080,7 +2104,7 @@ function gmMatch(){
     if(first.dataset.id===b.dataset.id){
       first.classList.add('ok');b.classList.add('ok');first=null;found++;
       $('#gmMsg').textContent=fa(found)+' جفت از '+fa(pool.length)+' پیدا شد';$('#gmBarB').style.width=(found/pool.length*100)+'%';
-      if(found===pool.length){gAdd(3);$('#gmMsg').innerHTML='آفرین! سه ستاره گرفتی ★<div class="gm-act"><button class="btn btn-p ring gold" id="gmAgain">دوباره</button></div>';$('#gmAgain').onclick=gmMatch}
+      if(found===pool.length){gAdd(3,'match');$('#gmMsg').innerHTML='آفرین! سه ستاره گرفتی ★<div class="gm-act"><button class="btn btn-p ring gold" id="gmAgain">دوباره</button></div>';$('#gmAgain').onclick=gmMatch}
     }else{
       lock=true;const a=first;first=null;
       gmTimer=setTimeout(()=>{a.classList.remove('up');b.classList.remove('up');lock=false},950);
@@ -2101,7 +2125,7 @@ function gmVerse(){
       if(btn.classList.contains('ok')||btn.disabled)return;
       if(btn.textContent===p[1]){
         btn.classList.add('ok');$$('#gmBody .vs-o').forEach(x=>{if(x!==btn)x.disabled=true});
-        if(tries===0)gAdd(1);
+        if(tries===0)gAdd(1,'verse');
         $('#gmMsg').innerHTML=(tries===0?'آفرین! یک ستاره گرفتی ★':'آفرین!')+'<div class="gm-act"><button class="btn btn-p ring gold" id="gmNext">بعدی</button></div>';
         $('#gmNext').onclick=()=>{qn++;ask()};
       }else{tries++;btn.disabled=true;btn.classList.add('no');$('#gmMsg').textContent='دوباره امتحان کن'}
