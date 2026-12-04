@@ -606,6 +606,41 @@ body.svo #horizon #hzShaft{opacity:.35}
 /* phones: smaller, quieter moon */
 @media (max-width:899px){#horizon .hz-orn,#horizon .hz-rays,#horizon #hzShaft{display:none}#horizon .moon .glow2{inset:-30%}#horizon svg.hz-cres{filter:drop-shadow(0 0 12px rgba(255,214,120,.6))}}
 
+
+/* games tab */
+#tab-games .head p{color:var(--gold)}
+.gm-hub .cover{width:62px;aspect-ratio:3/4;border-radius:31px 31px 10px 10px;overflow:hidden}
+.gm-go{color:var(--gold);flex:none;opacity:.85}
+.gm-back{display:inline-flex;margin:0 0 6px;padding:8px 16px;border-radius:999px;font-size:14px;color:var(--ink);background:rgba(5,10,31,.45);border:0;cursor:pointer}
+.gm-title{text-align:center;margin:10px 0 18px}
+.gm-title h2{font-family:'Noto Nastaliq Urdu',serif;font-weight:700;font-size:30px;line-height:1.8;background:linear-gradient(180deg,#fff2c4,#e8c46e 55%,#b8801f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gm-title p{font-size:14px;color:var(--mute);margin-top:-4px}
+.gm-msg{text-align:center;margin:18px 0 8px;font-weight:600;font-size:15px;min-height:24px;color:#f6ecd0}
+.gm-act{margin-top:12px}
+.gm-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.14);margin:0 auto;max-width:240px;overflow:hidden}
+.gm-bar b{display:block;height:100%;float:right;border-radius:3px;background:linear-gradient(90deg,#f7cd4c,#ffe9a8);transition:width .4s}
+.mc-grid{display:grid;grid-template-columns:repeat(3,var(--mw));gap:10px 12px;justify-content:center;--mw:min(25vw,92px);direction:rtl}
+.mc{width:var(--mw);aspect-ratio:84/102;padding:0;border:0;background:none;cursor:pointer;perspective:700px;-webkit-tap-highlight-color:transparent}
+.mc-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s}
+.mc.up .mc-in,.mc.ok .mc-in{transform:rotateY(180deg)}
+.mc-b,.mc-f{position:absolute;inset:0;border-radius:calc(var(--mw)/2) calc(var(--mw)/2) 10px 10px;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.mc-b{background:linear-gradient(180deg,#16225a,#0b1236);box-shadow:inset 0 0 0 1.2px rgba(233,185,90,.55),0 10px 24px rgba(0,0,0,.5);display:grid;place-items:center}
+.mc-b svg{width:38%}
+.mc-f{transform:rotateY(180deg);box-shadow:inset 0 0 0 1px rgba(233,185,90,.5)}
+.mc-f img,.mc-f svg{width:100%;height:100%;object-fit:cover;display:block}
+.mc.ok .mc-f{box-shadow:inset 0 0 0 2px #f7cd4c,0 0 26px rgba(247,205,76,.6)}
+.vs-card{margin:0 auto;max-width:460px;padding:26px 18px 22px;border-radius:26px;text-align:center;background:linear-gradient(180deg,rgba(24,34,80,.82),rgba(10,16,44,.88));box-shadow:inset 0 0 0 1px rgba(233,185,90,.5),0 18px 44px rgba(0,0,0,.45)}
+.vs-card small{display:block;font-size:11px;color:var(--mute)}
+.vs-line{font-family:'Noto Nastaliq Urdu',serif;font-weight:700;font-size:26px;line-height:2.1;background:linear-gradient(180deg,#fff2c4,#e8c46e 55%,#b8801f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gm-q{text-align:center;margin:18px 0 10px;font-size:14px;font-weight:600;color:#b9c4e4}
+.vs-opts{display:grid;gap:12px;max-width:460px;margin:0 auto}
+.vs-o{position:relative;padding:12px 14px;border:0;border-radius:999px;background:rgba(14,22,58,.7);box-shadow:inset 0 0 0 1.2px rgba(233,185,90,.4);color:#e9e1c8;font-family:'Noto Nastaliq Urdu',serif;font-weight:500;font-size:19px;line-height:2;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vs-o.ok{background:linear-gradient(180deg,rgba(60,48,20,.7),rgba(24,20,16,.75));box-shadow:inset 0 0 0 2px #f7cd4c,0 0 26px rgba(247,205,76,.5);color:#fff0b3}
+.vs-o.ok::after{content:"✓";position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#f7cd4c);display:grid;place-items:center;font:800 14px Vazirmatn;color:#2a1a04}
+.vs-o.no{opacity:.4;animation:gmshake .35s}
+.vs-o:disabled:not(.ok):not(.no){opacity:.55}
+@keyframes gmshake{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+
 `;
 
 /* ================= markup ================= */
@@ -655,6 +690,11 @@ const SHELL=`
   <section class="tab" id="tab-fav"><div class="wrap">
     <div class="head"><h1>مورد علاقه‌ها</h1><p id="favSub"></p></div>
     <div id="favList"></div>
+  </div></section>
+
+  <section class="tab" id="tab-games"><div class="wrap">
+    <div class="head"><h1>بازی‌ها</h1><p id="gmSub"></p></div>
+    <div id="gmBody"></div>
   </div></section>
 
   <section class="tab" id="tab-about"><div class="wrap">
@@ -727,6 +767,7 @@ const SHELL=`
   <a href="#stories" data-t="stories"><span data-i="head"></span><span>داستان‌ها</span></a>
   <a href="#fav" data-t="fav"><span data-i="heart"></span><span>مورد علاقه</span></a>
   <a href="#tickets" data-t="tickets"><span data-i="cards"></span><span>فلش‌کارت</span></a>
+  <a href="#games" data-t="games"><span data-i="game"></span><span>بازی‌ها</span></a>
   <a href="#about" data-t="about"><span data-i="user"></span><span>درباره نویسنده</span></a>
 </nav>
 <input class="vh" type="file" id="mePhotoIn" accept="image/*" tabindex="-1" aria-hidden="true">
@@ -751,6 +792,7 @@ const store={
 };
 const ic=(p,s=22,fill='none')=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="${fill}" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const P={
+  game:'<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.7l-5.3 2.9 1.1-6L3.4 9.4l6-.8z"/>',
   head:'<path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
   heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>',
   cards:'<rect x="7" y="3.5" width="13" height="14" rx="2.5"/><path d="M4 7.5V18a2.5 2.5 0 002.5 2.5H16"/><path d="M10.5 9.5h6M10.5 12.5h4"/>',
@@ -1999,6 +2041,75 @@ function initTickets(){
       setTimeout(()=>{if(!top)layout(true)},520)},900);
   }
 }
+
+/* ================= games ================= */
+const POEMS=[
+ ["توانا بود هر که دانا بود","ز دانش دل پیر برنا بود"],
+ ["به نام خداوند خورشید و ماه","که دل را به نامش خرد داد راه"],
+ ["چو ایران نباشد تن من مباد","در این بوم و بر زنده یک تن مباد"],
+ ["به نام خداوند جان و خرد","کزین برتر اندیشه برنگذرد"],
+ ["به هر کار در پیشه کن راستی","چو خواهی که نگزایدت کاستی"]
+];
+
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gStars=()=>store.get('ta_stars',0), gAdd=n=>{store.set('ta_stars',gStars()+n);const e=$('#gmSub');if(e)e.textContent='★ '+fa(gStars())+' ستاره'};
+let gmTimer=0;
+function renderGames(){
+  clearTimeout(gmTimer);
+  $('#gmSub').textContent='★ '+fa(gStars())+' ستاره';
+  const c=STORIES.filter(s=>s.cover||s.art);
+  const a=c[0],b=c[Math.min(1,c.length-1)];
+  const hub=(id,s,t,d)=>`<div class="row ring gm-hub" data-g="${id}"><div class="cover">${s?coverHTML(s):''}</div><div class="info"><h3>${t}</h3><div class="len">${d}</div></div><span class="gm-go">${ic(P.game,22,'currentColor')}</span></div>`;
+  $('#gmBody').innerHTML='<div class="rows">'+hub('match',a,'جفت‌یابی','قصه‌ها را دوتا دوتا پیدا کن')+hub('verse',b,'مصراع دوم را پیدا کن','شعر فردوسی، شاهنامه')+'</div>';
+  $$('#gmBody .gm-hub').forEach(r=>r.onclick=()=>r.dataset.g==='match'?gmMatch():gmVerse());
+}
+function gmShell(title,sub,inner){
+  $('#gmBody').innerHTML=`<button class="gm-back ring gold" id="gmBack">بازگشت ←</button><div class="gm-title"><h2>${title}</h2><p>${sub}</p></div>${inner}`;
+  $('#gmBack').onclick=()=>renderGames();
+}
+function gmMatch(){
+  clearTimeout(gmTimer);
+  const pool=shuf(STORIES.filter(s=>s.cover||s.art)).slice(0,6);
+  const deck=shuf(pool.concat(pool));
+  gmShell('جفت‌یابی','قصه‌ها را دوتا دوتا پیدا کن',`<div class="mc-grid" id="mcg">${deck.map((s,i)=>`<button class="mc" data-i="${i}" data-id="${s.id}"><span class="mc-in"><span class="mc-b"><svg viewBox="-20 -20 40 40"><path d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5Z" fill="none" stroke="#f7cd4c" stroke-width="1.6"/><circle r="2.2" fill="#f7cd4c"/></svg></span><span class="mc-f">${coverHTML(s)}</span></span></button>`).join('')}</div><div class="gm-msg" id="gmMsg">۰ جفت از ${fa(pool.length)} پیدا شد</div><div class="gm-bar"><b id="gmBarB" style="width:0"></b></div>`);
+  let first=null,lock=false,found=0;
+  $$('#mcg .mc').forEach(b=>b.onclick=()=>{
+    if(lock||b.classList.contains('up')||b.classList.contains('ok'))return;
+    b.classList.add('up');
+    if(!first){first=b;return}
+    if(first.dataset.id===b.dataset.id){
+      first.classList.add('ok');b.classList.add('ok');first=null;found++;
+      $('#gmMsg').textContent=fa(found)+' جفت از '+fa(pool.length)+' پیدا شد';$('#gmBarB').style.width=(found/pool.length*100)+'%';
+      if(found===pool.length){gAdd(3);$('#gmMsg').innerHTML='آفرین! سه ستاره گرفتی ★<div class="gm-act"><button class="btn btn-p ring gold" id="gmAgain">دوباره</button></div>';$('#gmAgain').onclick=gmMatch}
+    }else{
+      lock=true;const a=first;first=null;
+      gmTimer=setTimeout(()=>{a.classList.remove('up');b.classList.remove('up');lock=false},950);
+    }
+  });
+}
+function gmVerse(){
+  clearTimeout(gmTimer);
+  const poems=POEMS.filter(p=>p&&p[0]&&p[1]);
+  if(poems.length<2){gmShell('مصراع دوم را پیدا کن','شعر فردوسی','<p class="gm-msg">به‌زودی…</p>');return}
+  const order=shuf(poems.map((_,i)=>i));let qn=0,tries=0;
+  function ask(){
+    const i=order[qn%order.length],p=poems[i];tries=0;
+    const others=shuf(poems.filter((_,k)=>k!==i)).slice(0,3).map(x=>x[1]);
+    const opts=shuf([p[1]].concat(others));
+    gmShell('مصراع دوم را پیدا کن','شعر فردوسی · شاهنامه',`<div class="vs-card"><small>مصراع اول</small><div class="vs-line">${esc(p[0])}</div></div><div class="gm-q">ادامهٔ شعر کدام است؟</div><div class="vs-opts">${opts.map(o=>`<button class="vs-o">${esc(o)}</button>`).join('')}</div><div class="gm-msg" id="gmMsg"></div>`);
+    $$('#gmBody .vs-o').forEach(btn=>btn.onclick=()=>{
+      if(btn.classList.contains('ok')||btn.disabled)return;
+      if(btn.textContent===p[1]){
+        btn.classList.add('ok');$$('#gmBody .vs-o').forEach(x=>{if(x!==btn)x.disabled=true});
+        if(tries===0)gAdd(1);
+        $('#gmMsg').innerHTML=(tries===0?'آفرین! یک ستاره گرفتی ★':'آفرین!')+'<div class="gm-act"><button class="btn btn-p ring gold" id="gmNext">بعدی</button></div>';
+        $('#gmNext').onclick=()=>{qn++;ask()};
+      }else{tries++;btn.disabled=true;btn.classList.add('no');$('#gmMsg').textContent='دوباره امتحان کن'}
+    });
+  }
+  ask();
+}
+
 function showTab(t){
   lastTab=t;
   $$('.tab').forEach(e=>e.classList.toggle('on',e.id==='tab-'+t));
@@ -2006,6 +2117,7 @@ function showTab(t){
   $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===navT));
   if(t==='stories'){greet();renderPager()}
   if(t==='fav')renderFav();
+  if(t==='games')renderGames();
   if(t==='me')renderMe();
   if(t==='tickets'){renderTickets();initTickets();setTimeout(warmTickets,1500)}
   if(t==='studio')renderStudio();
@@ -2019,7 +2131,7 @@ function route(){
     openStory(+m[1]);return;
   }
   closeStory();
-  showTab(['stories','fav','tickets','about','me','studio'].includes(h)?h:'stories');
+  showTab(['stories','fav','tickets','games','about','me','studio'].includes(h)?h:'stories');
 }
 addEventListener('hashchange',route);
 
