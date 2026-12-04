@@ -659,6 +659,20 @@ body.svo #horizon #hzShaft{opacity:.35}
 #tab-games .head{display:flex;align-items:center;justify-content:space-between}
 #tab-games .head p{margin:0;padding:7px 14px;border-radius:999px;background:rgba(14,22,58,.7);box-shadow:inset 0 0 0 1px rgba(233,185,90,.45);font-weight:800;font-size:14px;color:#fff0b3}
 
+
+
+/* word-meaning game */
+.wd{position:relative;max-width:460px;margin:8px auto 0;border-radius:28px;overflow:hidden;padding:170px 16px 18px;text-align:center;background:#050a1f;box-shadow:inset 0 0 0 1px rgba(233,185,90,.4),0 18px 44px rgba(0,0,0,.45)}
+.wd-ph{position:absolute;left:0;right:0;top:0;height:70%;z-index:0}
+.wd-ph img,.wd-ph svg{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.wd-ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.22) 30%,rgba(4,8,26,.78) 72%,#050a1f 100%)}
+.wd>:not(.wd-ph){position:relative;z-index:1}
+.wd-w{margin:0;font-family:Vazirmatn,sans-serif;font-weight:800;font-size:clamp(46px,15vw,64px);line-height:1.3;color:#fff0b3;text-shadow:0 4px 26px rgba(0,0,0,.85)}
+.wd-s{margin:2px 0 16px;font-size:13px;color:#c3cdea}
+.wd-opts{display:grid;gap:10px}
+.wd .vs-o{font-family:Vazirmatn,sans-serif;font-weight:600;font-size:20px;line-height:1.5;padding:13px 14px;background:rgba(5,10,31,.55);color:#eef2fc}
+.wd .vs-o.ok{background:rgba(247,205,76,.18);color:#fff0b3;font-weight:700}
+
 `;
 
 /* ================= markup ================= */
@@ -2079,13 +2093,13 @@ function renderGames(){
   const c=STORIES.filter(s=>s.cover||s.art),gs=store.get('ta_gs',{});
   const P4=[[300,70],[130,230],[300,400],[150,550]];
   const d='M'+P4[0].join(' ')+' '+P4.slice(1).map((q,i)=>{const p=P4[i],m=(p[1]+q[1])/2;return `C ${p[0]} ${m} ${q[0]} ${m} ${q[0]} ${q[1]}`}).join(' ');
-  const N=[{g:'match',s:c[0],t:'جفت‌یابی',d:'قصه‌ها را دوتا دوتا پیدا کن'},{g:'verse',s:c[Math.min(1,c.length-1)],t:'مصراع دوم را پیدا کن',d:'شعر فردوسی، شاهنامه'},{t:'بازی تازه',d:'با ۲۰ ستاره باز می‌شود'},{t:'بازی تازه',d:'به‌زودی'}];
+  const N=[{g:'match',s:c[0],t:'جفت‌یابی',d:'قصه‌ها را دوتا دوتا پیدا کن'},{g:'verse',s:c[Math.min(1,c.length-1)],t:'مصراع دوم را پیدا کن',d:'شعر فردوسی، شاهنامه'},{g:'word',s:c[Math.min(2,c.length-1)],t:'معنی کلمه‌ها',d:'واژه‌های شاهنامه'},{t:'بازی تازه',d:'به‌زودی'}];
   $('#gmBody').innerHTML=`<div class="gp"><svg viewBox="0 0 430 600" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="rgba(247,205,76,.55)" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12" vector-effect="non-scaling-stroke"/></svg>`+N.map((n,i)=>{
     const x=P4[i][0]/430*100,y=P4[i][1]/600*100,r=x>50,on=!!n.g,k=on?(gs[n.g]||0):0;
     const node=on?`<button class="gp-n on" data-g="${n.g}" style="left:${x}%;top:${y}%" aria-label="${n.t}">${n.s?coverHTML(n.s):''}</button>`:`<div class="gp-n lock" style="left:${x}%;top:${y}%">${ic('<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/>',26)}</div>`;
     const tx=`<div class="gp-t${on?' on':''}" data-g="${n.g||''}" style="top:${y}%;${r?`right:${100-x+15}%;text-align:left`:`left:${x+15}%;text-align:right`}"><b>${n.t}</b><span>${n.d}</span>${on?`<em>★ ${fa(k)}</em>`:''}</div>`;
     return node+tx}).join('')+'</div>';
-  $$('#gmBody [data-g]').forEach(e=>{if(e.dataset.g)e.onclick=()=>e.dataset.g==='match'?gmMatch():gmVerse()});
+  $$('#gmBody [data-g]').forEach(e=>{if(e.dataset.g)e.onclick=()=>e.dataset.g==='match'?gmMatch():e.dataset.g==='word'?gmWord():gmVerse()});
 }
 function gmShell(title,sub,inner){
   $('#gmBody').innerHTML=`<button class="gm-back ring gold" id="gmBack">بازگشت ←</button><div class="gm-title"><h2>${title}</h2><p>${sub}</p></div>${inner}`;
@@ -2110,6 +2124,38 @@ function gmMatch(){
       gmTimer=setTimeout(()=>{a.classList.remove('up');b.classList.remove('up');lock=false},950);
     }
   });
+}
+
+const GWORDS=[
+ {w:'درفش',m:'پرچم',x:['شمشیر','کلاه','نان'],s:'کاوه درفش را بالا برد',k:'کاوه'},
+ {w:'گرز',m:'چماقِ بزرگ و سنگین',x:['اسبِ سفید','کلاهِ پادشاهی','نامه'],s:'فریدون با گرز به جنگ ضحاک رفت',k:'فریدون'},
+ {w:'پهلوان',m:'قهرمان و دلاور',x:['پیرمرد خسته','نانوا','باغبان'],s:'رستم پهلوانِ ایران بود',k:'رستم'},
+ {w:'گیتی',m:'جهان',x:['کوه','خانه','دریا'],s:'ایران زیباترین جای گیتی است',k:''},
+ {w:'خرد',m:'عقل و فهم',x:['زور','ثروت','خواب'],s:'هر که خرد دارد، درست تصمیم می‌گیرد',k:''},
+ {w:'بزم',m:'مهمانی و جشن',x:['جنگ','خواب','سفر'],s:'شاه برای مهمانان بزم بزرگی ساخت',k:''},
+ {w:'زین',m:'نشیمنگاه روی پشت اسب',x:['کتاب','شمشیر','کلاه'],s:'رستم زین را بر رخش گذاشت',k:'رستم'},
+ {w:'دیو',m:'موجودی ترسناک و زورمند',x:['پرنده‌ای کوچک','پادشاهی مهربان','ماهی'],s:'رستم با دیو سپید جنگید',k:'دیو'}
+];
+function gmWord(){
+  clearTimeout(gmTimer);
+  const order=shuf(GWORDS.map((_,i)=>i));let qn=0,tries=0;
+  const withCover=STORIES.filter(s=>s.cover||s.art);
+  function ask(){
+    const q=GWORDS[order[qn%order.length]];tries=0;
+    const st=(q.k&&withCover.find(s=>(s.title||'').includes(q.k)))||withCover[(order[qn%order.length])%Math.max(1,withCover.length)];
+    const opts=shuf([q.m].concat(q.x));
+    gmShell('معنی کلمه‌ها','این کلمه یعنی چه؟',`<div class="wd"><div class="wd-ph">${st?coverHTML(st):''}</div><h3 class="wd-w">${q.w}</h3><p class="wd-s">«${esc(q.s)}»</p><div class="wd-opts">${opts.map(o=>`<button class="vs-o">${esc(o)}</button>`).join('')}</div><div class="gm-msg" id="gmMsg"></div></div>`);
+    $$('#gmBody .vs-o').forEach(btn=>btn.onclick=()=>{
+      if(btn.classList.contains('ok')||btn.disabled)return;
+      if(btn.textContent===q.m){
+        btn.classList.add('ok');$$('#gmBody .vs-o').forEach(x=>{if(x!==btn)x.disabled=true});
+        if(tries===0)gAdd(1,'word');
+        $('#gmMsg').innerHTML=(tries===0?'آفرین! یک ستاره گرفتی ★':'آفرین!')+'<div class="gm-act"><button class="btn btn-p ring gold" id="gmNext">بعدی</button></div>';
+        $('#gmNext').onclick=()=>{qn++;ask()};
+      }else{tries++;btn.disabled=true;btn.classList.add('no');$('#gmMsg').textContent='دوباره امتحان کن'}
+    });
+  }
+  ask();
 }
 function gmVerse(){
   clearTimeout(gmTimer);
