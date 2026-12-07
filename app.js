@@ -957,6 +957,14 @@ body.dto #app{visibility:hidden}
   #ent .ent-note{color:#f0e2d0}
 }
 
+
+/*ent19*/
+#entFrame{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+#entFrame .ln{position:absolute;box-sizing:border-box;border:1px solid rgba(255,233,168,.26)}
+#entFrame i{position:absolute;display:block;background:radial-gradient(circle,#fff,var(--c) 50%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 5px var(--c));transform:translate(-50%,-50%);animation:entchase 3.6s ease-in-out infinite}
+@keyframes entchase{0%,100%{transform:translate(-50%,-50%) scale(.3) rotate(0);opacity:.15}30%{transform:translate(-50%,-50%) scale(1) rotate(45deg);opacity:1}60%{transform:translate(-50%,-50%) scale(.5) rotate(90deg);opacity:.35}}
+@media (prefers-reduced-motion:reduce){#entFrame i{animation:none;opacity:.8}}
+
 `;
 
 /* ================= markup ================= */
@@ -1447,7 +1455,7 @@ function applyMe(){$('#meAv').innerHTML=meAvatarHTML();greet()}
 
 /* ================= writer content on screen ================= */
 function applyWriter(){
-  try{buildEntFx()}catch(e){}
+  try{buildEntFx()}catch(e){}try{buildEntFrame();setTimeout(buildEntFrame,400);setTimeout(buildEntFrame,1500);document.fonts&&document.fonts.ready.then(entFrameSoon)}catch(e){}
   const w=STATE.writer;
   $('#entName').textContent=w.name;
   $('#abName').textContent=w.name;$('#abRole').textContent=w.role;
@@ -1490,6 +1498,33 @@ function buildEntFx(){
   for(let k=0;k<nD;k++){const s=r(2,4.5),d=r(6,12);h+=`<u class="du" style="left:${r(0,100).toFixed(1)}%;top:${r(55,96).toFixed(1)}%;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;--dx:${r(-30,60).toFixed(0)}px;--dy:${(-r(50,140)).toFixed(0)}px;animation-duration:${d.toFixed(1)}s;animation-delay:${(-r(0,d)).toFixed(1)}s"></u>`}
   fx.innerHTML=h;ent.insertBefore(fx,ent.querySelector('.in'));
 }
+
+
+/* entrance sparkle-chain frame + button ring */
+function buildEntFrame(){
+  const ent=document.getElementById('ent');if(!ent)return;
+  let fr=document.getElementById('entFrame');if(fr)fr.remove();
+  const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const R=ent.getBoundingClientRect(),W=R.width,H=R.height,big=W>=900&&W>=H;
+  const ins=big?22:10,t=big?3:2,gap=t*7;
+  fr=document.createElement('div');fr.id='entFrame';fr.setAttribute('aria-hidden','true');
+  const C=['#ffe9a8','#f7cd4c','#fde4ec','#f1a3b8'];let h='';
+  const dot=(x,y,k,n,dur,s,a)=>`<i style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${s}px;height:${s}px;--c:${C[k%4]};${rm?'':`animation-duration:${dur}s;animation-delay:${(-dur*a*k/n).toFixed(2)}s`}"></i>`;
+  const ww=W-2*ins,hh=H-2*ins,P=2*(ww+hh),n=Math.max(20,Math.round(P/gap));
+  h+=`<b class="ln" style="left:${ins}px;top:${ins}px;right:${ins}px;bottom:${ins}px"></b>`;
+  for(let k=0;k<n;k++){const d=k*P/n;let x,y;
+    if(d<ww){x=ins+d;y=ins}else if(d<ww+hh){x=W-ins;y=ins+d-ww}else if(d<2*ww+hh){x=W-ins-(d-ww-hh);y=H-ins}else{x=ins;y=H-ins-(d-2*ww-hh)}
+    h+=dot(x,y,k,n,3.6,k%4==0?t*3.2:t*2.2,2)}
+  const b=document.getElementById('enter');
+  if(b&&b.offsetParent!==null){const r=b.getBoundingClientRect(),X=r.left-R.left-6,Y=r.top-R.top-6,w=r.width+12,hb=r.height+12,rad=hb/2,sl=w-2*rad,PP=2*sl+2*Math.PI*rad,m=26;
+    h+=`<b class="ln" style="left:${X}px;top:${Y}px;width:${w}px;height:${hb}px;border-radius:${rad}px"></b>`;
+    for(let j=0;j<m;j++){const d=j*PP/m;let x,y;
+      if(d<sl){x=X+rad+d;y=Y}else if(d<sl+Math.PI*rad){const a=(d-sl)/rad;x=X+w-rad+rad*Math.sin(a);y=Y+rad-rad*Math.cos(a)}else if(d<2*sl+Math.PI*rad){x=X+w-rad-(d-sl-Math.PI*rad);y=Y+hb}else{const a=(d-2*sl-Math.PI*rad)/rad;x=X+rad-rad*Math.sin(a);y=Y+rad+rad*Math.cos(a)}
+      h+=dot(x,y,j,m,2.4,j%3==0?7:5,2)}}
+  fr.innerHTML=h;ent.appendChild(fr);
+}
+let _efT;function entFrameSoon(){clearTimeout(_efT);_efT=setTimeout(()=>{try{buildEntFrame()}catch(e){}},120)}
+addEventListener('resize',entFrameSoon);addEventListener('orientationchange',entFrameSoon);
 
 /* ================= greeting ================= */
 const GI={
