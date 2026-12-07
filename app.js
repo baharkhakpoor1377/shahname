@@ -673,6 +673,84 @@ body.svo #horizon #hzShaft{opacity:.35}
 .wd .vs-o{font-family:Vazirmatn,sans-serif;font-weight:600;font-size:20px;line-height:1.5;padding:13px 14px;background:rgba(5,10,31,.55);color:#eef2fc}
 .wd .vs-o.ok{background:rgba(247,205,76,.18);color:#fff0b3;font-weight:700}
 
+
+/* ===== story detail / heroes / premium (cinematic) ===== */
+body.dto #app{visibility:hidden}
+#detail{position:fixed;inset:0;z-index:49;overflow-y:auto;overflow-x:hidden;display:none;background:#0b0b0e;padding-bottom:calc(120px + var(--sb))}
+#detail.open{display:block;animation:fade .35s ease}
+.dt-hero{position:absolute;left:0;right:0;top:0;height:min(62vh,520px);overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.dt-hero img,.dt-hero svg{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.dt-top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;max-width:620px;margin:0 auto;padding:calc(var(--st) + 14px) var(--gut) 0}
+.dt-top .round{background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-color:rgba(255,255,255,.12)}
+.dt-tr{display:flex;gap:10px}
+.dt-top .round.on{color:#f0d9a0}
+.dt-in{position:relative;z-index:2;max-width:620px;margin:0 auto;padding:min(34vh,250px) var(--gut) 0}
+.dt-chip{display:inline-block;font-size:12px;font-weight:700;color:#f0d9a0;border:1px solid rgba(240,217,160,.55);background:rgba(0,0,0,.4);border-radius:13px;padding:4px 12px}
+.dt-in h1{font-size:clamp(32px,9vw,44px);font-weight:800;line-height:1.3;margin:10px 0 8px;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.dt-meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12.5px;font-weight:600;color:#b8b8c2}
+.dt-meta b{color:#f0d9a0;font-weight:600}
+.dt-act{display:flex;gap:12px;margin:20px 0 22px}
+.dt-play{flex:1;height:54px;border-radius:27px;display:flex;align-items:center;justify-content:center;gap:10px;background:#f0d9a0;color:#0b0b0e;font:800 16px Vazirmatn,sans-serif;border:0;cursor:pointer}
+.dt-play:active{transform:scale(.98)}
+.dt-sum{font-size:14px;line-height:1.95;color:#c8c8d0;font-weight:500;margin:0 0 22px}
+.dt-h{font-size:16px;font-weight:800;color:#fff;margin:0 0 14px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1)}
+.dt-ch{display:flex;gap:18px;margin-bottom:22px;flex-wrap:wrap}
+.dt-c{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#e8e8ee;width:62px}
+.dt-av,.he-av{position:relative;display:block;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #0b0b0e,0 0 0 3.5px rgba(240,217,160,.8)}
+.dt-av{width:56px;height:56px}
+.dt-av img,.dt-av svg,.he-av img,.he-av svg{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.dt-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.1);color:#fff}
+.dt-row .th{width:44px;height:44px;border-radius:11px;overflow:hidden;flex:none;display:grid;place-items:center;background:rgba(240,217,160,.1);color:#f0d9a0}
+.dt-row .th img,.dt-row .th svg{width:100%;height:100%;object-fit:cover}
+.dt-row .th .ic24 svg{width:24px;height:24px}
+.dt-row .tx{flex:1}.dt-row b{display:block;font-size:14px;font-weight:800}.dt-row small{display:block;font-size:12px;color:#9a9aa4;margin-top:2px}
+.dt-row .ar{color:#f0d9a0}
+/* heroes */
+#tab-heroes{background:none}
+.he-tabs{display:flex;gap:6px;margin:-8px 0 18px;overflow-x:auto}
+.he-tabs button{background:none;border:0;border-bottom:2px solid transparent;color:#7a7a85;font:500 14px Vazirmatn,sans-serif;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.he-tabs button.on{color:#fff;font-weight:800;border-bottom-color:#f0d9a0}
+.he-feat{position:relative;border-radius:24px;overflow:hidden;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;margin-bottom:26px;background:#0b0b0e;box-shadow:inset 0 0 0 1px rgba(240,217,160,.25)}
+.he-ph{position:absolute;inset:0}
+.he-ph img,.he-ph svg{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.he-sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1) 25%,rgba(11,11,14,.96) 88%)}
+.he-feat>:not(.he-ph):not(.he-sh){position:relative}
+.he-chip{align-self:flex-start;font-size:11.5px;font-weight:700;color:#f0d9a0;border:1px solid rgba(240,217,160,.5);background:rgba(0,0,0,.5);border-radius:12px;padding:3px 11px;margin-bottom:10px}
+.he-feat h2{font-size:30px;font-weight:800;color:#fff;margin:0 0 6px;text-shadow:0 2px 14px #000}
+.he-feat p{font-size:13.5px;line-height:1.8;color:#d2d2da;margin:0 0 14px}
+.he-go{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px;border-radius:21px;background:#f0d9a0;color:#0b0b0e;font:800 14px Vazirmatn,sans-serif}
+.he-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 10px}
+.he-i{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;font:700 13px Vazirmatn,sans-serif;cursor:pointer;padding:0}
+.he-i .he-av{width:min(72px,18vw);height:min(72px,18vw)}
+.he-i.on .he-av{box-shadow:0 0 0 2px #0b0b0e,0 0 0 4px #f0d9a0,0 0 18px rgba(240,217,160,.5)}
+.he-i.lk{color:#6a6a74}.he-i.lk .he-av{box-shadow:0 0 0 2px #0b0b0e,0 0 0 3.5px rgba(255,255,255,.12)}
+.he-i.lk img,.he-i.lk svg.art{filter:grayscale(1) brightness(.35)}
+.he-i .lkc{position:absolute;inset:0;display:grid;place-items:center;color:#cfcfd6}.he-av .lkc svg{width:20px;height:20px}
+.he-cnt{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 16px}.he-cnt b{font-size:16px;font-weight:800}.he-cnt span{font-size:12.5px;color:#f0d9a0;font-weight:700}
+.hlink{display:flex;align-items:center;gap:14px;margin:26px 0 0;padding:16px 0;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);color:#fff}
+.hlink .hl-t{font-size:15px;font-weight:800}.hlink .hl-s{flex:1;font-size:12px;color:#9a9aa4}.hlink svg{color:#f0d9a0}
+.vip{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:17px;font-size:12.5px;font-weight:800;color:#f0d9a0;border:1px solid rgba(240,217,160,.55);background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* premium */
+.pm{position:relative;text-align:center;padding-bottom:20px}
+.pm:before{content:"";position:absolute;left:-30px;right:-30px;top:-40px;height:420px;background:radial-gradient(ellipse at 50% 0%,rgba(240,217,160,.2),transparent 70%);pointer-events:none}
+.pm-col{position:relative;height:250px;margin:6px auto 0;max-width:340px}
+.pm-col span{position:absolute;top:0;width:44%;height:84%;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.pm-col span img,.pm-col span svg{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.pm-col .l{left:0;top:26px;transform:rotate(-8deg)}.pm-col .r{right:0;top:26px;transform:rotate(8deg)}.pm-col .c{left:26%;width:48%;height:100%;z-index:2}
+.pm-badge{position:relative;display:inline-flex;align-items:center;gap:6px;margin:-8px 0 12px;height:28px;padding:0 14px;border-radius:14px;background:#f0d9a0;color:#0b0b0e;font-size:12px;font-weight:800;z-index:3}
+.pm h2{position:relative;font-size:28px;font-weight:800;margin:0 0 18px;color:#fff}
+.pm-ul{position:relative;list-style:none;padding:0;margin:0 auto 24px;max-width:420px;display:grid;gap:12px;text-align:right}
+.pm-ul li{display:flex;align-items:center;gap:12px;font-size:13.5px;font-weight:600;color:#e8e8ee}
+.pm-ul li i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(240,217,160,.14);color:#f0d9a0}
+.pm-pl{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px;margin:0 auto 20px}
+.pm-p{background:none;text-align:right;border:0;border-radius:18px;padding:16px;font-family:Vazirmatn,sans-serif;color:#fff;cursor:pointer;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2)}
+.pm-p.on{box-shadow:inset 0 0 0 2px #f0d9a0;background:rgba(240,217,160,.08)}
+.pm-p small{display:block;font-size:12.5px;color:#9a9aa4;font-weight:600}.pm-p.on small{color:#f0d9a0}
+.pm-p b{display:block;font-size:17px;font-weight:800;margin:6px 0 4px}.pm-p em{display:block;font-style:normal;font-size:11.5px;color:#9a9aa4}
+.pm-go{position:relative;display:block;width:100%;max-width:420px;height:56px;margin:0 auto 14px;border-radius:28px;border:0;background:#f0d9a0;color:#0b0b0e;font:800 17px Vazirmatn,sans-serif;cursor:pointer}
+.pm-go[disabled]{opacity:.75;cursor:default}
+.pm-fn{position:relative;font-size:12px;color:#9a9aa4}
+
 `;
 
 /* ================= markup ================= */
@@ -713,10 +791,12 @@ const SHELL=`
         <div class="hello"><span id="gText"></span><span id="gIcon"></span></div>
         <div class="sub">کدام قصه را می‌شنوید؟</div>
       </div>
+      <a href="#premium" class="vip"><span data-ic="crown"></span><span>ویژه</span></a>
     </div>
     <div id="pager"></div>
     <div class="sec">همه قصه‌ها</div>
     <div class="grid" id="grid"></div>
+    <a class="hlink" href="#heroes"><span class="hl-t">قهرمان‌ها و دیوها</span><span class="hl-s">ببین چه کسانی در قصه‌ها هستند</span><span data-ic="arrowL"></span></a>
   </div></section>
 
   <section class="tab" id="tab-fav"><div class="wrap">
@@ -753,6 +833,16 @@ const SHELL=`
     <div id="ticketsBody"></div>
   </div></section>
 
+  <section class="tab" id="tab-heroes"><div class="wrap">
+    <a class="back" href="#stories"><span data-ic="arrowR"></span><span>بازگشت</span></a>
+    <div id="heBody"></div>
+  </div></section>
+
+  <section class="tab" id="tab-premium"><div class="wrap">
+    <a class="back" href="#stories"><span data-ic="arrowR"></span><span>بازگشت</span></a>
+    <div id="pmBody"></div>
+  </div></section>
+
   <section class="tab" id="tab-me"><div class="wrap">
     <a class="back" href="#stories"><span data-ic="arrowR"></span><span>بازگشت</span></a>
     <div id="meBody"></div>
@@ -763,6 +853,8 @@ const SHELL=`
     <div id="studioBody"></div>
   </div></section>
 </main>
+
+<section id="detail"><div id="dtBody"></div></section>
 
 <section id="story">
   <div class="pv">
@@ -848,6 +940,7 @@ const P={
   tg:'<path d="M20.5 4L3.5 11l5.5 2 2 5.5 2.8-3.6L18 19z"/><path d="M9 13l11-9"/>',
   globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5z"/>'
 };
+Object.assign(P,{crown:'<path d="M4 18l-1-10 5 4 4-7 4 7 5-4-1 10z"/>',share:'<path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/>',check:'<path d="M5 12.5l4.5 4.5L19 7"/>'});
 $$('[data-i]').forEach(e=>e.innerHTML=ic(P[e.dataset.i],22));
 $$('[data-ic]').forEach(e=>e.innerHTML=ic(P[e.dataset.ic],e.classList.contains('ci')?19:18));
 $('#enterArrow').innerHTML=ic(P.arrowL,22);
@@ -1194,11 +1287,11 @@ function renderPager(){
   const top=hero?[hero]:[],rest=all.filter(s=>s!==hero).sort((a,b)=>a.id-b.id);
   const seq=(hero?[hero,...rest.slice().sort((a,b)=>b.id-a.id)]:[]).slice(0,matchMedia('(min-width:900px)').matches?5:3),older=all.filter(s=>!seq.includes(s)).sort((a,b)=>a.id-b.id);
   pager.innerHTML=seq.map((s,n)=>`<article class="slide" data-i="${n}">
-    <a class="cover hero ring" href="#story-${s.id}" aria-label="${esc(s.title)}" draggable="false">${coverHTML(s)}<span class="num">${fa(s.id)}</span><i class="cgrad"></i>
+    <a class="cover hero ring" href="#detail-${s.id}" aria-label="${esc(s.title)}" draggable="false">${coverHTML(s)}<span class="num">${fa(s.id)}</span><i class="cgrad"></i>
       <div class="ctt"><div class="hnow">${n?'':'قصه‌ی امشب'}</div><h2>${esc(s.title)}</h2><i class="gline"></i><div class="hrow"><span class="hplay ring gold"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#1a1203"/></svg></span><div class="len">${lenText(s)}</div></div></div></a>
     <div class="hmeta"><div class="lbl">${label(s.id)}</div>${seq.length>1?'<div class="pdots">'+seq.map((_,m)=>`<i class="${m===n?'on':''}"></i>`).join('')+'</div>':''}</div></article>`).join('')
     +(seq.length>1?'<button class="pnav l" type="button" aria-label="بعدی"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="pnav r" type="button" aria-label="قبلی"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>':'');
-  $('#grid').innerHTML=older.map(s=>`<a class="gi" href="#story-${s.id}"><div class="arc"><div class="cover ring">${coverHTML(s)}<i class="cgrad"></i><span class="num">${fa(s.id)}</span><div class="gt">${esc(s.title)}${(t=>t?`<small>${t}</small>`:'')(lenText(s).replace('قصه کوتاه','').replace('·','').trim())}</div></div></div>
+  $('#grid').innerHTML=older.map(s=>`<a class="gi" href="#detail-${s.id}"><div class="arc"><div class="cover ring">${coverHTML(s)}<i class="cgrad"></i><span class="num">${fa(s.id)}</span><div class="gt">${esc(s.title)}${(t=>t?`<small>${t}</small>`:'')(lenText(s).replace('قصه کوتاه','').replace('·','').trim())}</div></div></div>
     <div class="bar"><b style="width:${barW(s.id)}%"></b></div><div class="lbl">${label(s.id)}</div></a>`).join('');
   HZ.seq=seq;idx=0;const sec=$('#grid').previousElementSibling;if(sec&&sec.classList.contains('sec'))sec.hidden=!older.length;
   pager.scrollTo({left:0,behavior:'instant'});initGridNav();setCur(0);
@@ -1287,7 +1380,7 @@ function renderFav(){
     <div class="bar"><b style="width:${barW(s.id)}%"></b></div><div class="lbl">${label(s.id)}</div></div>
     <button class="heart" aria-label="حذف">${ic(P.heart,22,'currentColor')}</button></div>`).join('')+'</div>';
   $$('#favList .row').forEach(r=>{
-    r.onclick=()=>location.hash='#story-'+r.dataset.id;
+    r.onclick=()=>location.hash='#detail-'+r.dataset.id;
     $('.heart',r).onclick=e=>{e.stopPropagation();toggleFav(+r.dataset.id);renderFav()};
   });
 }
@@ -1937,7 +2030,7 @@ $('#svPlay').onclick=async()=>{
 $('#svDisc').onclick=()=>$('#svPlay').click();
 $('#svFav').onclick=()=>{toggleFav(cur);svUI()};
 $('#svClose').onclick=()=>{location.hash='#'+lastTab};
-$('#svBack').onclick=e=>{e.preventDefault();location.hash='#'+lastTab};
+$('#svBack').onclick=e=>{e.preventDefault();location.hash=cur!=null?'#detail-'+cur:'#'+lastTab};
 function seekTo(clientX){
   if(loaded!==cur||!isFinite(aud.duration)||!aud.duration)return;
   const r=$('#seek').getBoundingClientRect();
@@ -2180,10 +2273,73 @@ function gmVerse(){
   ask();
 }
 
+
+Object.assign(P,{crown:'<path d="M4 18l-1-10 5 4 4-7 4 7 5-4-1 10z"/>',share:'<path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/>',check:'<path d="M5 12.5l4.5 4.5L19 7"/>'});
+const CHARS=[
+ {n:'کیومرث',r:'shah',rl:'پادشاه',d:'نخستین شاه جهان؛ در کوه زندگی می‌کرد و جامه‌اش پوست پلنگ بود.',st:[6],im:6},
+ {n:'هوشنگ',r:'shah',rl:'پادشاه',d:'کسی که آتش را پیدا کرد؛ جرقه‌ای که جهان را روشن کرد.',st:[10,11],im:11},
+ {n:'طهمورث',r:'shah',rl:'پادشاه',d:'طهمورث دیوبند؛ دیوها را به بند کشید.',st:[7],im:7},
+ {n:'جمشید',r:'shah',rl:'پادشاه',d:'شاه نوروز؛ روزی را که جهان نو شد جشن گرفت.',st:[8,9,16],im:8},
+ {n:'ضحاک',r:'div',rl:'دیو · پادشاه',d:'پادشاهی ستمگر که دو مار بر دوشش روییده بود.',st:[12,13,16],im:12},
+ {n:'ابلیس',r:'div',rl:'دیو',d:'در لباس پزشک نزد ضحاک آمد.',st:[13],im:13},
+ {n:'دیو سیاه',r:'div',rl:'دیو',d:'دیوی تاریک که هوشنگ با او جنگید.',st:[10],im:10},
+ {n:'کاوه',r:'pahlavan',rl:'پهلوان',d:'آهنگری که پیش‌بند چرمی‌اش را درفش کرد و بر ضحاک شورید.',st:[14,15],im:14}
+];
+const stOf=id=>STORIES.find(x=>x.id===id);
+function chHeard(c){if(c===CHARS[0])return true;const p=getProg();return c.st.some(id=>{const q=p[id];return q&&(q.done||q.pos>10)})}
+let heSel=null,heTab='all';
+function renderHeroes(){
+  const open=CHARS.filter(chHeard).length;
+  const list=CHARS.filter(c=>heTab==='all'||c.r===heTab);
+  if(!heSel||!chHeard(heSel))heSel=CHARS.find(chHeard)||CHARS[0];
+  const c=heSel,sx=stOf(c.im)||stOf(c.st[0]);
+  const tabs=[['all','همه'],['pahlavan','پهلوانان'],['shah','شاهان'],['div','دیوها']];
+  $('#heBody').innerHTML=`<div class="head"><h1>قهرمان‌ها و دیوها</h1><p>با شنیدن هر قصه، شخصیت‌های آن باز می‌شوند.</p></div>
+  <div class="he-tabs">${tabs.map(t=>`<button data-t="${t[0]}" class="${heTab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>
+  <div class="he-feat"><div class="he-ph">${sx?coverHTML(sx):''}</div><i class="he-sh"></i><span class="he-chip">${esc(c.rl)}</span><h2>${esc(c.n)}</h2><p>${esc(c.d)}</p><a class="he-go" href="#detail-${c.st[0]}">${ic(P.play,16,'currentColor')}<span>شنیدن قصهٔ او</span></a></div>
+  <div class="he-cnt"><b>همهٔ شخصیت‌ها</b><span>${fa(open)} از ${fa(CHARS.length)}</span></div>
+  <div class="he-grid">${list.map(x=>{const u=chHeard(x),s2=stOf(x.im);return `<button class="he-i${u?'':' lk'}${x===c?' on':''}" data-i="${CHARS.indexOf(x)}"><span class="he-av">${s2?coverHTML(s2):''}${u?'':`<span class="lkc">${ic(P.lock,20)}</span>`}</span><span>${esc(x.n)}</span></button>`}).join('')}</div>`;
+  $$('#heBody .he-tabs button').forEach(b=>b.onclick=()=>{heTab=b.dataset.t;const f=CHARS.filter(x=>(heTab==='all'||x.r===heTab)&&chHeard(x))[0];if(f)heSel=f;renderHeroes()});
+  $$('#heBody .he-i').forEach(b=>b.onclick=()=>{const x=CHARS[+b.dataset.i];if(!chHeard(x)){toast('قصهٔ '+x.n+' را بشنوید تا باز شود');return}heSel=x;renderHeroes();scrollTo({top:0,behavior:'smooth'})});
+}
+function renderPremium(){
+  const ids=[8,14,12].map(i=>stOf(i)||STORIES[0]).filter(Boolean);
+  const want=!!store.get('ta_vip_interest');
+  $('#pmBody').innerHTML=`<div class="pm"><div class="pm-col"><span class="l">${coverHTML(ids[0])}</span><span class="r">${coverHTML(ids[2]||ids[0])}</span><span class="c">${coverHTML(ids[1]||ids[0])}</span></div>
+  <div class="pm-badge">${ic(P.crown,14,'currentColor')}<span>نسخهٔ ویژه · به‌زودی</span></div>
+  <h2>همهٔ شاهنامه، هر شب</h2>
+  <ul class="pm-ul">${['همهٔ قصه‌ها و بازی‌ها، با قصه‌های تازه هر ماه','دانلود و شنیدن بدون اینترنت','بدون تبلیغ و کاملاً امن برای کودک','تا ۴ پروفایل کودک با آلبوم جدا'].map(t=>`<li><i>${ic(P.check,12)}</i><span>${t}</span></li>`).join('')}</ul>
+  <div class="pm-pl"><button class="pm-p on" data-p="y"><small>سالانه</small><b>به‌زودی</b><em>قیمت اعلام می‌شود</em></button><button class="pm-p" data-p="m"><small>ماهانه</small><b>به‌زودی</b><em>قیمت اعلام می‌شود</em></button></div>
+  <button class="pm-go" id="pmGo" ${want?'disabled':''}>${want?'ثبت شد ✓ خبرتان می‌کنیم':'خبرم کن'}</button>
+  <div class="pm-fn">اشتراک ویژه هنوز فعال نشده است.</div></div>`;
+  $$('#pmBody .pm-p').forEach(b=>b.onclick=()=>$$('#pmBody .pm-p').forEach(x=>x.classList.toggle('on',x===b)));
+  $('#pmGo').onclick=()=>{store.set('ta_vip_interest',1);toast('ثبت شد؛ وقتی اشتراک ویژه آماده شد خبرتان می‌کنیم');renderPremium()};
+}
+function openDetail(id){
+  const s=stOf(id);if(!s)return;
+  const i=STORIES.indexOf(s),nx=STORIES[i+1]||null,pr=getProg()[id],resume=pr&&!pr.done&&pr.pos>5,f=getFav().includes(id);
+  const who=(STATE.writer&&STATE.writer.name)||'معصومه راستی',L=lenText(s);
+  const chars=CHARS.filter(c=>c.st.includes(id));
+  $('#dtBody').innerHTML=`<div class="dt-hero">${coverHTML(s)}</div>
+  <div class="dt-top"><button class="round" id="dtBack" aria-label="بازگشت">${ic(P.arrowR,20)}</button><div class="dt-tr"><button class="round${f?' on':''}" id="dtFav" aria-label="مورد علاقه">${ic(P.heart,20,f?'currentColor':'none')}</button><button class="round" id="dtShare" aria-label="اشتراک‌گذاری">${ic(P.share,20)}</button></div></div>
+  <div class="dt-in"><span class="dt-chip">${s.id>1?'فصل '+fa(s.id):'مقدمه'}</span><h1>${esc(s.title)}</h1>
+  <div class="dt-meta">${L?`<span>${L}</span><span>·</span>`:''}<span>۳ تا ۶ سال</span><span>·</span><b>با صدای ${esc(who)}</b></div>
+  <div class="dt-act"><button class="dt-play" id="dtPlay">${ic(P.play,20,'currentColor')}<span>${resume?'ادامهٔ قصه':'پخش قصه'}</span></button></div>
+  ${s.sum?`<p class="dt-sum">${esc(s.sum)}</p>`:''}
+  ${chars.length?`<div class="dt-h">شخصیت‌ها</div><div class="dt-ch">${chars.map(c=>{const x=stOf(c.im);return `<a class="dt-c" href="#heroes"><span class="dt-av">${x?coverHTML(x):''}</span><span>${esc(c.n)}</span></a>`}).join('')}</div>`:''}
+  <a class="dt-row" href="#games"><span class="th"><span class="ic24">${ic(P.game,24)}</span></span><span class="tx"><b>بازی کن</b><small>راه ستاره‌ها · ستاره بگیر</small></span><span class="ar">${ic(P.arrowL,20)}</span></a>
+  ${nx?`<a class="dt-row" href="#detail-${nx.id}"><span class="th">${coverHTML(nx)}</span><span class="tx"><b>قصهٔ بعدی</b><small>${esc(nx.title)}</small></span><span class="ar">${ic(P.arrowL,20)}</span></a>`:''}</div>`;
+  $('#dtBack').onclick=()=>{location.hash='#'+(lastTab==='studio'||lastTab==='me'?'stories':lastTab)};
+  $('#dtPlay').onclick=()=>{location.hash='#story-'+id};
+  $('#dtFav').onclick=()=>{toggleFav(id);const on=getFav().includes(id),b=$('#dtFav');b.classList.toggle('on',on);b.innerHTML=ic(P.heart,20,on?'currentColor':'none')};
+  $('#dtShare').onclick=async()=>{const u=location.origin+location.pathname+'#detail-'+id;try{if(navigator.share){await navigator.share({title:s.title,url:u})}else{await navigator.clipboard.writeText(u);toast('پیوند کپی شد')}}catch(e){}};
+  $('#detail').classList.add('open');$('#detail').scrollTop=0;document.body.classList.add('dto');
+}
+function closeDetail(){if(!$('#detail').classList.contains('open'))return;$('#detail').classList.remove('open');document.body.classList.remove('dto')}
 function showTab(t){
   lastTab=t;
   $$('.tab').forEach(e=>e.classList.toggle('on',e.id==='tab-'+t));
-  const navT=t==='studio'?'about':t;
+  const navT=t==='studio'?'about':t==='heroes'?'stories':t;
   $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===navT));
   if(t==='stories'){greet();renderPager()}
   if(t==='fav')renderFav();
@@ -2191,17 +2347,23 @@ function showTab(t){
   if(t==='me')renderMe();
   if(t==='tickets'){renderTickets();initTickets();setTimeout(warmTickets,1500)}
   if(t==='studio')renderStudio();
+  if(t==='heroes')renderHeroes();
+  if(t==='premium')renderPremium();
   scrollTo(0,0);
 }
 function route(){
   const h=location.hash.replace('#','')||'stories';
-  const m=h.match(/^story-(\d+)$/);
+  const m=h.match(/^story-(\d+)$/),d=h.match(/^detail-(\d+)$/);
+  if(d&&STORIES.some(s=>s.id===+d[1])){
+    if(!$('.tab.on'))showTab(lastTab);
+    closeStory();openDetail(+d[1]);return;
+  }
   if(m&&STORIES.some(s=>s.id===+m[1])){
     if(!$('.tab.on'))showTab(lastTab);
-    openStory(+m[1]);return;
+    closeDetail();openStory(+m[1]);return;
   }
-  closeStory();
-  showTab(['stories','fav','tickets','games','about','me','studio'].includes(h)?h:'stories');
+  closeStory();closeDetail();
+  showTab(['stories','fav','tickets','games','about','me','studio','heroes','premium'].includes(h)?h:'stories');
 }
 addEventListener('hashchange',route);
 
