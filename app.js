@@ -868,6 +868,19 @@ body.dto #app{visibility:hidden}
   #ent .ent-note{font-size:13px;margin:22px 0 0;color:#c3cdea}
 }
 
+
+/*ent16*/
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+  #ent{align-items:center}
+  #ent .in{display:contents}
+  #ent::before{display:block;content:"";position:absolute;left:0;right:0;top:0;bottom:auto;width:auto;height:55%;max-width:none;max-height:none;transform:none;border-radius:0;z-index:1;background:linear-gradient(180deg,rgba(5,10,36,.9),rgba(5,10,36,.55) 55%,rgba(5,10,36,0));animation:none;pointer-events:none}
+  #ent .orn{position:absolute;left:0;right:0;top:calc(var(--st) + 70px);z-index:2;margin:0}
+  #ent h1{position:absolute;left:0;right:0;top:calc(var(--st) + 92px);z-index:2;text-align:center}
+  #ent .by{position:absolute;left:0;right:0;top:calc(var(--st) + 152px);z-index:2;margin:0;text-align:center;color:#e3eafc}
+  #ent .ent-acts{width:min(100%,380px);position:relative;z-index:2}
+  #ent .ent-note{position:relative;z-index:2;text-align:center}
+}
+
 `;
 
 /* ================= markup ================= */
