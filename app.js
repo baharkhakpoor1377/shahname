@@ -751,6 +751,16 @@ body.dto #app{visibility:hidden}
 .pm-go[disabled]{opacity:.75;cursor:default}
 .pm-fn{position:relative;font-size:12px;color:#9a9aa4}
 
+
+/* heroes strip on home */
+.hs{margin:28px 0 0}
+.hs-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.hs-h b{font-size:16px;font-weight:800;color:#fff}.hs-h a{font-size:12.5px;color:#f0d9a0;font-weight:700}
+.hs-row{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hs-row::-webkit-scrollbar{display:none}
+.hs-row .he-i{flex:none;width:78px}
+.hs-n{font-size:12px;color:#9a9aa4;font-weight:600;margin:12px 0 0;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.1)}
+
 `;
 
 /* ================= markup ================= */
@@ -796,7 +806,7 @@ const SHELL=`
     <div id="pager"></div>
     <div class="sec">همه قصه‌ها</div>
     <div class="grid" id="grid"></div>
-    <a class="hlink" href="#heroes"><span class="hl-t">قهرمان‌ها و دیوها</span><span class="hl-s">ببین چه کسانی در قصه‌ها هستند</span><span data-ic="arrowL"></span></a>
+    <div class="hs" id="heStrip"></div>
   </div></section>
 
   <section class="tab" id="tab-fav"><div class="wrap">
@@ -2336,12 +2346,21 @@ function openDetail(id){
   $('#detail').classList.add('open');$('#detail').scrollTop=0;document.body.classList.add('dto');
 }
 function closeDetail(){if(!$('#detail').classList.contains('open'))return;$('#detail').classList.remove('open');document.body.classList.remove('dto')}
+
+function renderHeStrip(){
+  const el=$('#heStrip');if(!el)return;
+  const ok=CHARS.filter(chHeard),lk=CHARS.filter(c=>!chHeard(c));
+  el.innerHTML=`<div class="hs-h"><b>قهرمان‌ها و دیوها</b><a href="#heroes">همه ‹</a></div>
+  <div class="hs-row">${ok.concat(lk).map((x,i)=>{const u=chHeard(x),s2=stOf(x.im);return `<button class="he-i${u?'':' lk'}${i===0?' on':''}" data-i="${CHARS.indexOf(x)}"><span class="he-av">${s2?coverHTML(s2):''}${u?'':`<span class="lkc">${ic(P.lock,20)}</span>`}</span><span>${esc(x.n)}</span></button>`}).join('')}</div>
+  <div class="hs-n">${fa(ok.length)} از ${fa(CHARS.length)} باز شده · قصه‌ها را بشنو</div>`;
+  $$('#heStrip .he-i').forEach(b=>b.onclick=()=>{const x=CHARS[+b.dataset.i];if(!chHeard(x)){toast('قصهٔ '+x.n+' را بشنوید تا باز شود');return}heSel=x;heTab='all';location.hash='#heroes'});
+}
 function showTab(t){
   lastTab=t;
   $$('.tab').forEach(e=>e.classList.toggle('on',e.id==='tab-'+t));
   const navT=t==='studio'?'about':t==='heroes'?'stories':t;
   $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===navT));
-  if(t==='stories'){greet();renderPager()}
+  if(t==='stories'){greet();renderPager();renderHeStrip()}
   if(t==='fav')renderFav();
   if(t==='games')renderGames();
   if(t==='me')renderMe();
