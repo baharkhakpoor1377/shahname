@@ -818,6 +818,35 @@ body.dto #app{visibility:hidden}
   .pstrip span{font-size:18px}
 }
 
+
+/* desktop: transparent top navigation instead of the bottom bar */
+.nb-b,.nb-sp,.nb-l,.nb-v{display:none}
+@media (min-width:900px){
+  #nav{position:absolute;top:0;bottom:auto;left:0;right:0;height:auto;padding:20px max(40px,calc(50% - 600px)) 0;background:none;align-items:center;gap:30px;z-index:55}
+  #nav a{flex:none;flex-direction:row;gap:0;font-size:15px;font-weight:500;color:#a9b6dc;padding-bottom:7px}
+  #nav a [data-i]{display:none}
+  #nav a:hover{color:#f0d9a0}
+  #nav a.on{color:#f0d9a0;font-weight:800}
+  #nav a.on::after{content:"";position:absolute;left:22%;right:22%;bottom:0;height:2px;border-radius:2px;background:#f0d9a0}
+  .nb-b{display:block;margin-inline-end:34px;font:700 27px/1.7 'Noto Nastaliq Urdu','Vazirmatn',serif;background:linear-gradient(180deg,#fff2c4,#e8c46e 55%,#b8801f);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px rgba(0,0,0,.6));white-space:nowrap}
+  .nb-sp{display:block;flex:1}
+  .nb-l{display:inline-block;font-size:15px;font-weight:600;color:#f1e6c8;padding-bottom:7px}
+  .nb-v{display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:17px;font-size:14px;font-weight:800;color:#f0d9a0;border:1px solid rgba(240,217,160,.6)}
+  body.svo #nav,body.dto #nav{opacity:0;pointer-events:none}
+  .tab{padding-top:92px}
+  #tab-stories .top{display:none}
+  #tab-stories .hs{margin-top:6px}
+}
+
+/*nbfix14*/
+#nav .nb-b,#nav .nb-sp,#nav .nb-l,#nav .nb-v{display:none}
+#nav{background:#000!important}
+@media (min-width:900px){
+  #nav{background:none!important}
+  #nav .nb-b{display:block}#nav .nb-sp{display:block}#nav .nb-l{display:inline-block}#nav .nb-v{display:inline-flex}
+  #tab-stories>.wrap{padding-top:96px!important}
+}
+
 `;
 
 /* ================= markup ================= */
@@ -958,13 +987,13 @@ const SHELL=`
   </div>
 </section>
 
-<nav id="nav">
+<nav id="nav"><b class="nb-b">قصه‌های شبانه شاهنامه</b>
   <a href="#stories" data-t="stories"><span data-i="head"></span><span>داستان‌ها</span></a>
   <a href="#fav" data-t="fav"><span data-i="heart"></span><span>مورد علاقه</span></a>
   <a href="#tickets" data-t="tickets"><span data-i="cards"></span><span>فلش‌کارت</span></a>
   <a href="#games" data-t="games"><span data-i="game"></span><span>بازی‌ها</span></a>
   <a href="#about" data-t="about"><span data-i="user"></span><span>درباره نویسنده</span></a>
-</nav>
+<i class="nb-sp"></i><a class="nb-l" href="#me">حساب من</a><a class="nb-v" href="#premium">✦ ویژه</a></nav>
 <input class="vh" type="file" id="mePhotoIn" accept="image/*" tabindex="-1" aria-hidden="true">
 <div class="toast" id="toast" role="status"></div>
 `;
