@@ -250,9 +250,9 @@ body{overflow-x:clip}
 .toast{position:fixed;z-index:200;left:50%;bottom:calc(var(--sb) + 92px);transform:translate(-50%,20px);opacity:0;background:rgba(9,17,44,.94);border:1px solid var(--line);padding:10px 18px;border-radius:999px;font-size:13.5px;transition:.3s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-#nav{position:fixed;z-index:60;bottom:calc(var(--sb) + 14px);left:50%;transform:translateX(-50%);width:min(400px,calc(100% - 2*var(--gut)));height:64px;border-radius:999px;display:flex;background:rgba(9,17,44,.74);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:transform .35s,opacity .35s}
-#nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mute);font-size:10.5px;transition:color .2s;position:relative;z-index:4}
-#nav a.on{color:#e6edff}
+#nav{position:fixed;z-index:60;left:0;right:0;bottom:0;transform:none;width:auto;height:calc(74px + var(--sb));padding:0 max(10px,calc(50% - 300px)) var(--sb);border-radius:0;display:flex;background:linear-gradient(180deg,rgba(11,11,14,0),#0b0b0e 40%);transition:transform .35s,opacity .35s}
+#nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#7a7a85;font-size:10.5px;font-weight:500;transition:color .2s;position:relative;z-index:4}
+#nav a.on{color:#f0d9a0;font-weight:700}
 #nav.ring::before{animation-duration:7s}
 #nav a{-webkit-tap-highlight-color:transparent}
 
@@ -795,7 +795,7 @@ const SHELL=`
   </div>
 </section>
 
-<nav id="nav" class="ring gold">
+<nav id="nav">
   <a href="#stories" data-t="stories"><span data-i="head"></span><span>داستان‌ها</span></a>
   <a href="#fav" data-t="fav"><span data-i="heart"></span><span>مورد علاقه</span></a>
   <a href="#tickets" data-t="tickets"><span data-i="cards"></span><span>فلش‌کارت</span></a>
