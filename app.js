@@ -761,6 +761,63 @@ body.dto #app{visibility:hidden}
 .hs-row .he-i{flex:none;width:78px}
 .hs-n{font-size:12px;color:#9a9aa4;font-weight:600;margin:12px 0 0;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.1)}
 
+
+/* home v2: heroes on top, one featured story (photo left, text right), poster grid, no carousel */
+#pager,#secOld,#grid{display:none!important}
+#tab-stories .wrap::before{display:none!important}
+#tab-stories .top{position:relative;top:auto;inset-inline:auto;margin:calc(var(--st) + 20px) 0 6px}
+#tab-stories .hs{margin:10px 0 0}
+#tab-stories .hs-n{border-bottom:0;padding-bottom:6px}
+.ft{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:22px}
+.ft-img{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:1/1.08;box-shadow:0 22px 50px rgba(0,0,0,.55);background:#0a1030}
+.ft-img img,.ft-img svg{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.ft-img::after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(240,217,160,.35);background:linear-gradient(180deg,transparent 70%,rgba(0,0,0,.4))}
+.ft-tx{min-width:0;text-align:right}
+.ft-k{font-size:13px;font-weight:800;letter-spacing:1.5px;color:#f0d9a0}
+.ft-tx h2{font-size:clamp(30px,8.5vw,36px);font-weight:800;line-height:1.35;margin:6px 0 8px;color:#fff}
+.ft-m{font-size:13px;color:#9fb0d8;font-weight:500}
+.ft-l{display:block;width:56px;height:2px;background:#f0d9a0;margin:14px 0 14px;border-radius:2px}
+.ft-s{font-size:14.5px;line-height:2;color:#d3dcf5;margin:0 0 18px}
+.ft-a{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ft-play{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 28px;border-radius:25px;background:#f0d9a0;color:#161000;font:800 15.5px Vazirmatn,sans-serif;box-shadow:0 0 30px rgba(240,217,160,.3)}
+.ft-play svg{width:18px;height:18px}
+.ft-fav{background:none;border:0;color:#e6edff;font:600 14px Vazirmatn,sans-serif;cursor:pointer;padding:0 0 4px;border-bottom:1.5px solid rgba(240,217,160,.55)}
+.ft-fav.on{color:#f0d9a0}
+.sec2{display:flex;align-items:center;gap:12px;margin:34px 0 16px;font-size:20px;font-weight:800;color:#fff}
+.sec2::before{content:"";width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cpath d='M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5Z' fill='none' stroke='%23f0d9a0' stroke-width='1.8'/%3E%3Ccircle r='2.2' fill='%23f0d9a0'/%3E%3C/svg%3E") center/contain no-repeat}
+#grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pt{position:relative;display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.55);background:#0a1030}
+.pt img,.pt svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;transition:transform .5s}
+.pt:hover img,.pt:hover svg{transform:scale(1.05)}
+.pt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.82))}
+.pt .pn{position:absolute;z-index:3;top:8px;inset-inline-start:12px;font-size:26px;font-weight:300;color:#f0d9a0;line-height:1.3}
+.pt .pg{position:absolute;z-index:3;inset-inline:12px;bottom:12px;color:#fff;font-size:15px;font-weight:800;line-height:1.6}
+.pt .pg small{display:block;font-size:11.5px;font-weight:500;color:#e3d9b9}
+.pt .pb{position:absolute;z-index:3;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12)}
+.pt .pb b{display:block;height:100%;background:#f0d9a0}
+.pstrip{display:flex;align-items:center;gap:14px;margin:34px 0 8px;padding:18px 4px;border-top:1px solid rgba(240,217,160,.4);border-bottom:1px solid rgba(240,217,160,.4);color:#fff}
+.pstrip span{flex:1;font-size:14px;font-weight:800;line-height:1.7}
+.pstrip b{flex:none;background:#f0d9a0;color:#161000;border-radius:20px;padding:9px 18px;font-size:13px;font-weight:800}
+@media (min-width:900px){
+  #tab-stories>.wrap{max-width:1280px;padding-inline:40px}
+  #tab-stories .top{margin-bottom:12px}
+  .hs-row{justify-content:space-between;overflow:visible;gap:0}
+  .hs-row .he-i{width:100px}
+  .hs-row .he-i .he-av{width:100px;height:100px}
+  .hs-h b{font-size:22px}
+  .ft{grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:56px;direction:ltr;margin-top:34px;align-items:center}
+  .ft-img{aspect-ratio:5/6}
+  .ft-tx{direction:rtl;padding-block:10px}
+  .ft-tx h2{font-size:64px;line-height:1.3}
+  .ft-m{font-size:16px}
+  .ft-s{font-size:19px;max-width:640px}
+  .ft-play{height:52px;font-size:16px}
+  #grid2{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+  .pt{aspect-ratio:305/390;border-radius:10px}
+  .pt .pg{font-size:18px}
+  .pstrip span{font-size:18px}
+}
+
 `;
 
 /* ================= markup ================= */
@@ -803,10 +860,14 @@ const SHELL=`
       </div>
       <a href="#premium" class="vip"><span data-ic="crown"></span><span>ویژه</span></a>
     </div>
-    <div id="pager"></div>
-    <div class="sec">همه قصه‌ها</div>
-    <div class="grid" id="grid"></div>
     <div class="hs" id="heStrip"></div>
+    <div id="pager"></div>
+    <div id="feat"></div>
+    <div class="sec" id="secOld">همه قصه‌ها</div>
+    <div class="grid" id="grid"></div>
+    <div class="sec2" id="sec2">همه قصه‌ها</div>
+    <div id="grid2"></div>
+    <a class="pstrip" href="#premium"><span>✦ شنیدن بی‌پایان، بازی‌های ویژه و قصه‌های تازه</span><b>اشتراک ویژه</b></a>
   </div></section>
 
   <section class="tab" id="tab-fav"><div class="wrap">
@@ -1292,10 +1353,22 @@ const pager=$('#pager');
 let idx=0;
 const rtl=()=>getComputedStyle(pager).direction==='rtl'?-1:1;
 const newestFirst=()=>[...STORIES].sort((a,b)=>b.id-a.id);
+
+function renderFeat(s,older){
+  const f=$('#feat'),g=$('#grid2');if(!f||!g||!s)return;
+  const who=(STATE.writer&&STATE.writer.name)||'معصومه راستی',L=lenText(s),fv=getFav().includes(s.id),pr=getProg()[s.id],resume=pr&&!pr.done&&pr.pos>5;
+  f.innerHTML=`<div class="ft"><a class="ft-img" href="#detail-${s.id}" aria-label="${esc(s.title)}">${coverHTML(s)}</a>
+  <div class="ft-tx"><div class="ft-k">قصه‌ی امشب</div><h2>${esc(s.title)}</h2><div class="ft-m">${L?L+'  ·  ':''}با صدای ${esc(who)}</div><i class="ft-l"></i>
+  ${s.sum?`<p class="ft-s">${esc(s.sum)}</p>`:''}
+  <div class="ft-a"><a class="ft-play" href="#story-${s.id}">${ic(P.play,18,'currentColor')}<span>${resume?'ادامهٔ قصه':'پخش قصه'}</span></a><button class="ft-fav${fv?' on':''}" type="button">${fv?'در مورد علاقه‌ها':'افزودن به علاقه‌مندی‌ها'}</button></div></div></div>`;
+  $('.ft-fav',f).onclick=e=>{toggleFav(s.id);const on=getFav().includes(s.id);e.currentTarget.classList.toggle('on',on);e.currentTarget.textContent=on?'در مورد علاقه‌ها':'افزودن به علاقه‌مندی‌ها'};
+  g.innerHTML=older.map(x=>`<a class="pt" href="#detail-${x.id}" aria-label="${esc(x.title)}">${coverHTML(x)}<span class="pn">${fa(x.id)}</span><div class="pg">${esc(x.title)}${(t=>t?`<small>${t}</small>`:'')(lenText(x).replace('قصه کوتاه','').replace('·','').trim())}</div><i class="pb"><b style="width:${barW(x.id)}%"></b></i></a>`).join('');
+  const sc=$('#sec2');if(sc)sc.hidden=!older.length;
+}
 function renderPager(){
   const all=[...STORIES],hero=all.reduce((m,s)=>!m||(s.at||0)>(m.at||0)||((s.at||0)===(m.at||0)&&s.id>m.id)?s:m,null);
   const top=hero?[hero]:[],rest=all.filter(s=>s!==hero).sort((a,b)=>a.id-b.id);
-  const seq=(hero?[hero,...rest.slice().sort((a,b)=>b.id-a.id)]:[]).slice(0,matchMedia('(min-width:900px)').matches?5:3),older=all.filter(s=>!seq.includes(s)).sort((a,b)=>a.id-b.id);
+  const seq=(hero?[hero,...rest.slice().sort((a,b)=>b.id-a.id)]:[]).slice(0,1),older=all.filter(s=>!seq.includes(s)).sort((a,b)=>a.id-b.id);
   pager.innerHTML=seq.map((s,n)=>`<article class="slide" data-i="${n}">
     <a class="cover hero ring" href="#detail-${s.id}" aria-label="${esc(s.title)}" draggable="false">${coverHTML(s)}<span class="num">${fa(s.id)}</span><i class="cgrad"></i>
       <div class="ctt"><div class="hnow">${n?'':'قصه‌ی امشب'}</div><h2>${esc(s.title)}</h2><i class="gline"></i><div class="hrow"><span class="hplay ring gold"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#1a1203"/></svg></span><div class="len">${lenText(s)}</div></div></div></a>
@@ -1304,7 +1377,7 @@ function renderPager(){
   $('#grid').innerHTML=older.map(s=>`<a class="gi" href="#detail-${s.id}"><div class="arc"><div class="cover ring">${coverHTML(s)}<i class="cgrad"></i><span class="num">${fa(s.id)}</span><div class="gt">${esc(s.title)}${(t=>t?`<small>${t}</small>`:'')(lenText(s).replace('قصه کوتاه','').replace('·','').trim())}</div></div></div>
     <div class="bar"><b style="width:${barW(s.id)}%"></b></div><div class="lbl">${label(s.id)}</div></a>`).join('');
   HZ.seq=seq;idx=0;const sec=$('#grid').previousElementSibling;if(sec&&sec.classList.contains('sec'))sec.hidden=!older.length;
-  pager.scrollTo({left:0,behavior:'instant'});initGridNav();setCur(0);
+  renderFeat(seq[0],all.filter(s=>s!==seq[0]).sort((a,b)=>a.id-b.id));pager.scrollTo({left:0,behavior:'instant'});initGridNav();setCur(0);
 }
 
 /* story row: arrow buttons + mouse drag */
