@@ -967,6 +967,18 @@ body.dto #app{visibility:hidden}
 
 /*kface*/.he-av img.face{object-position:var(--fp,50% 22%);transform:scale(var(--fs,1.85));transform-origin:var(--fo,50% 27%)}.he-ph img.face{transform:none}.he-ph img.face{object-position:50% 20%}
 
+
+/*mk*/
+.mk{position:relative;height:min(58vh,460px);margin:6px 0 10px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 80% 14%,rgba(255,233,168,.55) 0 18px,transparent 20px),linear-gradient(180deg,#1b2a6b,#0b1236 75%);box-shadow:inset 0 0 0 1px rgba(233,185,90,.35);touch-action:none;user-select:none;-webkit-user-select:none}
+.mk-ground{position:absolute;left:0;right:0;bottom:0;height:96px;background:linear-gradient(180deg,#2f8a4a,#1c5a33)}
+.mk-cow{position:absolute;top:26px;font-size:62px;transform:scaleX(-1)}
+.mk-drop{position:absolute;font-size:26px;filter:drop-shadow(0 0 7px rgba(255,255,255,.6))}
+.mk-bucket{position:absolute;bottom:70px;font-size:60px;transition:transform .12s}.mk-bucket.hit{transform:scale(1.18)}
+.mk-meter{position:absolute;top:12px;left:14px;right:14px;height:10px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden}.mk-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#fff,#cfe9ff);transition:width .3s}
+.mk-fer{position:absolute;bottom:10px;left:0;right:0;text-align:center;line-height:1}.mk-fer span{display:inline-block;font-size:54px;transition:font-size .4s}
+.mk-sp{position:absolute;pointer-events:none;font-size:18px;animation:mkfly .9s ease-out forwards}
+@keyframes mkfly{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+
 `;
 
 /* ================= markup ================= */
@@ -2453,24 +2465,55 @@ const POEMS=[
  ["به هر کار در پیشه کن راستی","چو خواهی که نگزایدت کاستی"]
 ];
 
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-auto]');if(a)window.__gmAuto=a.dataset.auto},true);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const gStars=()=>store.get('ta_stars',0), gAdd=(n,g)=>{store.set('ta_stars',gStars()+n);if(g){const o=store.get('ta_gs',{});o[g]=(o[g]||0)+n;store.set('ta_gs',o)}const e=$('#gmSub');if(e)e.textContent='★ '+fa(gStars())+' ستاره'};
 let gmTimer=0;
 function renderGames(){
-  clearTimeout(gmTimer);
+  clearTimeout(gmTimer);if(window.gmStop){window.gmStop();window.gmStop=null}
+  if(window.__gmAuto==='milk'){window.__gmAuto=null;setTimeout(()=>{if(typeof gmMilk==='function')gmMilk()},0)}
   $('#gmSub').textContent='★ '+fa(gStars())+' ستاره';
   const h=$('#tab-games h1');if(h)h.textContent='راه ستاره‌ها';
   const c=STORIES.filter(s=>s.cover||s.art),gs=store.get('ta_gs',{});
   const P4=[[300,70],[130,230],[300,400],[150,550]];
   const d='M'+P4[0].join(' ')+' '+P4.slice(1).map((q,i)=>{const p=P4[i],m=(p[1]+q[1])/2;return `C ${p[0]} ${m} ${q[0]} ${m} ${q[0]} ${q[1]}`}).join(' ');
-  const N=[{g:'match',s:c[0],t:'جفت‌یابی',d:'قصه‌ها را دوتا دوتا پیدا کن'},{g:'verse',s:c[Math.min(1,c.length-1)],t:'مصراع دوم را پیدا کن',d:'شعر فردوسی، شاهنامه'},{g:'word',s:c[Math.min(2,c.length-1)],t:'معنی کلمه‌ها',d:'واژه‌های شاهنامه'},{t:'بازی تازه',d:'به‌زودی'}];
+  const N=[{g:'match',s:c[0],t:'جفت‌یابی',d:'قصه‌ها را دوتا دوتا پیدا کن'},{g:'verse',s:c[Math.min(1,c.length-1)],t:'مصراع دوم را پیدا کن',d:'شعر فردوسی، شاهنامه'},{g:'word',s:c[Math.min(2,c.length-1)],t:'معنی کلمه‌ها',d:'واژه‌های شاهنامه'},{g:'milk',s:(stOf(17)||c[0]),t:'شیر گاو برمایه',d:'فریدون را بزرگ کن'}];
   $('#gmBody').innerHTML=`<div class="gp"><svg viewBox="0 0 430 600" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="rgba(247,205,76,.55)" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12" vector-effect="non-scaling-stroke"/></svg>`+N.map((n,i)=>{
     const x=P4[i][0]/430*100,y=P4[i][1]/600*100,r=x>50,on=!!n.g,k=on?(gs[n.g]||0):0;
     const node=on?`<button class="gp-n on" data-g="${n.g}" style="left:${x}%;top:${y}%" aria-label="${n.t}">${n.s?coverHTML(n.s):''}</button>`:`<div class="gp-n lock" style="left:${x}%;top:${y}%">${ic('<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/>',26)}</div>`;
     const tx=`<div class="gp-t${on?' on':''}" data-g="${n.g||''}" style="top:${y}%;${r?`right:${100-x+15}%;text-align:left`:`left:${x+15}%;text-align:right`}"><b>${n.t}</b><span>${n.d}</span>${on?`<em>★ ${fa(k)}</em>`:''}</div>`;
     return node+tx}).join('')+'</div>';
-  $$('#gmBody [data-g]').forEach(e=>{if(e.dataset.g)e.onclick=()=>e.dataset.g==='match'?gmMatch():e.dataset.g==='word'?gmWord():gmVerse()});
+  $$('#gmBody [data-g]').forEach(e=>{if(e.dataset.g)e.onclick=()=>e.dataset.g==='match'?gmMatch():e.dataset.g==='word'?gmWord():e.dataset.g==='milk'?gmMilk():gmVerse()});
 }
+
+/* ===== game: milk (story 17) ===== */
+function gmMilk(){
+  clearTimeout(gmTimer);if(window.gmStop){window.gmStop();window.gmStop=null}
+  gmShell('شیر گاو برمایه','سطل را حرکت بده و شیر بگیر؛ فریدون بزرگ می‌شود!',`<div class="mk" id="mk"><div class="mk-ground"></div><div class="mk-cow" id="mkCow">🐄</div><div class="mk-meter"><i id="mkBar"></i></div><div class="mk-bucket" id="mkBucket">🪣</div><div class="mk-fer"><span id="mkFe">👶</span></div></div><div class="gm-msg" id="gmMsg">با انگشتت سطل را ببر زیر شیر</div>`);
+  const st=$('#mk'),bucket=$('#mkBucket'),cow=$('#mkCow'),fe=$('#mkFe'),bar=$('#mkBar'),msg=$('#gmMsg');
+  const W=()=>st.clientWidth,H=()=>st.clientHeight,GOAL=15;
+  let bx=W()/2,n=0,drops=[],cx=W()/2,dir=1,acc=0,last=performance.now(),raf=0,done=false;
+  const move=e=>{const r=st.getBoundingClientRect();bx=Math.max(34,Math.min(W()-34,e.clientX-r.left))};
+  st.addEventListener('pointermove',move);st.addEventListener('pointerdown',move);
+  const key=e=>{if(e.key==='ArrowLeft')bx-=34;if(e.key==='ArrowRight')bx+=34};addEventListener('keydown',key);
+  const stg=[[0,'👶',54],[5,'🧒',68],[10,'🧑',84],[15,'🦸',100]];
+  const spark=(x,y)=>{for(let i=0;i<5;i++){const s=document.createElement('i');s.className='mk-sp';s.textContent=['✨','💧','⭐'][i%3];s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--x',(Math.random()*120-60)+'px');s.style.setProperty('--y',(-Math.random()*90-10)+'px');st.appendChild(s);setTimeout(()=>s.remove(),900)}};
+  const stop=()=>{cancelAnimationFrame(raf);removeEventListener('keydown',key)};window.gmStop=stop;
+  function loop(t){
+    if(!document.body.contains(st)||st.offsetParent===null){stop();return}
+    const dt=Math.min(40,t-last)/1000;last=t;
+    if(!done){
+      cx+=dir*72*dt;if(cx>W()-46)dir=-1;if(cx<46)dir=1;cow.style.left=(cx-34)+'px';
+      acc+=dt;if(acc>.95){acc=0;const d=document.createElement('div');d.className='mk-drop';d.textContent='🥛';d.style.left=(cx-12)+'px';d._y=96;d.style.top='96px';st.appendChild(d);drops.push(d)}
+      drops=drops.filter(d=>{d._y+=dt*(170+n*8);d.style.top=d._y+'px';const dx=Math.abs(parseFloat(d.style.left)+12-bx);
+        if(d._y>H()-130&&d._y<H()-70&&dx<44){d.remove();n++;bar.style.width=Math.min(100,n/GOAL*100)+'%';bucket.classList.add('hit');setTimeout(()=>bucket.classList.remove('hit'),130);spark(bx,H()-110);const s=[...stg].reverse().find(s=>n>=s[0]);fe.textContent=s[1];fe.style.fontSize=s[2]+'px';msg.textContent=fa(n)+' از '+fa(GOAL)+' قطره';
+          if(n>=GOAL){done=true;gAdd(3,'milk');msg.innerHTML='فریدون قوی شد! سه ستاره گرفتی ★<div class="gm-act"><button class="btn btn-p ring gold" id="gmAgain">دوباره</button></div>';$('#gmAgain').onclick=gmMilk}return false}
+        if(d._y>H()-30){d.remove();return false}return true});
+    }
+    bucket.style.left=(bx-32)+'px';raf=requestAnimationFrame(loop)}
+  raf=requestAnimationFrame(loop);
+}
+
 function gmShell(title,sub,inner){
   $('#gmBody').innerHTML=`<button class="gm-back ring gold" id="gmBack">بازگشت ←</button><div class="gm-title"><h2>${title}</h2><p>${sub}</p></div>${inner}`;
   $('#gmBack').onclick=()=>renderGames();
@@ -2603,7 +2646,7 @@ function openDetail(id){
   <div class="dt-act"><button class="dt-play" id="dtPlay">${ic(P.play,20,'currentColor')}<span>${resume?'ادامهٔ قصه':'پخش قصه'}</span></button></div>
   ${s.sum?`<p class="dt-sum">${esc(s.sum)}</p>`:''}
   ${chars.length?`<div class="dt-h">شخصیت‌ها</div><div class="dt-ch">${chars.map(c=>{const x=stOf(c.im);return `<a class="dt-c" href="#heroes"><span class="dt-av">${x?coverHTML(x):''}</span><span>${esc(c.n)}</span></a>`}).join('')}</div>`:''}
-  <a class="dt-row" href="#games"><span class="th"><span class="ic24">${ic(P.game,24)}</span></span><span class="tx"><b>بازی کن</b><small>راه ستاره‌ها · ستاره بگیر</small></span><span class="ar">${ic(P.arrowL,20)}</span></a>
+  <a class="dt-row" href="#games"${id===17?' data-auto="milk"':''}><span class="th"><span class="ic24">${ic(P.game,24)}</span></span><span class="tx"><b>بازی کن</b><small>${id===17?'شیر گاو برمایه · فریدون را بزرگ کن':'راه ستاره‌ها · ستاره بگیر'}</small></span><span class="ar">${ic(P.arrowL,20)}</span></a>
   ${nx?`<a class="dt-row" href="#detail-${nx.id}"><span class="th">${coverHTML(nx)}</span><span class="tx"><b>قصهٔ بعدی</b><small>${esc(nx.title)}</small></span><span class="ar">${ic(P.arrowL,20)}</span></a>`:''}</div>`;
   $('#dtBack').onclick=()=>{location.hash='#'+(lastTab==='studio'||lastTab==='me'?'stories':lastTab)};
   $('#dtPlay').onclick=()=>{location.hash='#story-'+id};
