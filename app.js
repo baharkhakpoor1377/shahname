@@ -965,6 +965,8 @@ body.dto #app{visibility:hidden}
 @keyframes entchase{0%,100%{transform:translate(-50%,-50%) scale(.3) rotate(0);opacity:.15}30%{transform:translate(-50%,-50%) scale(1) rotate(45deg);opacity:1}60%{transform:translate(-50%,-50%) scale(.5) rotate(90deg);opacity:.35}}
 @media (prefers-reduced-motion:reduce){#entFrame i{animation:none;opacity:.8}}
 
+/*kface*/.he-av img.face{object-position:50% 22%;transform:scale(1.85);transform-origin:50% 27%}.he-ph img.face{object-position:50% 20%}
+
 `;
 
 /* ================= markup ================= */
@@ -2551,7 +2553,7 @@ function gmVerse(){
 
 Object.assign(P,{crown:'<path d="M4 18l-1-10 5 4 4-7 4 7 5-4-1 10z"/>',share:'<path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/>',check:'<path d="M5 12.5l4.5 4.5L19 7"/>'});
 const CHARS=[
- {n:'کیومرث',r:'shah',rl:'پادشاه',d:'نخستین شاه جهان؛ در کوه زندگی می‌کرد و جامه‌اش پوست پلنگ بود.',st:[6],im:6},
+ {n:'کیومرث',r:'shah',rl:'پادشاه',pic:'kayumars.jpg',d:'نخستین شاه جهان؛ در کوه زندگی می‌کرد و جامه‌اش پوست پلنگ بود.',st:[6],im:6},
  {n:'هوشنگ',r:'shah',rl:'پادشاه',d:'کسی که آتش را پیدا کرد؛ جرقه‌ای که جهان را روشن کرد.',st:[10,11],im:11},
  {n:'طهمورث',r:'shah',rl:'پادشاه',d:'طهمورث دیوبند؛ دیوها را به بند کشید.',st:[7],im:7},
  {n:'جمشید',r:'shah',rl:'پادشاه',d:'شاه نوروز؛ روزی را که جهان نو شد جشن گرفت.',st:[8,9,16],im:8},
@@ -2561,6 +2563,7 @@ const CHARS=[
  {n:'کاوه',r:'pahlavan',rl:'پهلوان',d:'آهنگری که پیش‌بند چرمی‌اش را درفش کرد و بر ضحاک شورید.',st:[14,15],im:14}
 ];
 const stOf=id=>STORIES.find(x=>x.id===id);
+const chImg=(x,s)=>x.pic?`<img class="face" alt="" src="${x.pic}" draggable="false">`:(s?coverHTML(s):'');
 function chHeard(c){if(c===CHARS[0])return true;const p=getProg();return c.st.some(id=>{const q=p[id];return q&&(q.done||q.pos>10)})}
 let heSel=null,heTab='all';
 function renderHeroes(){
@@ -2571,9 +2574,9 @@ function renderHeroes(){
   const tabs=[['all','همه'],['pahlavan','پهلوانان'],['shah','شاهان'],['div','دیوها']];
   $('#heBody').innerHTML=`<div class="head"><h1>قهرمان‌ها و دیوها</h1><p>با شنیدن هر قصه، شخصیت‌های آن باز می‌شوند.</p></div>
   <div class="he-tabs">${tabs.map(t=>`<button data-t="${t[0]}" class="${heTab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>
-  <div class="he-feat"><div class="he-ph">${sx?coverHTML(sx):''}</div><i class="he-sh"></i><span class="he-chip">${esc(c.rl)}</span><h2>${esc(c.n)}</h2><p>${esc(c.d)}</p><a class="he-go" href="#detail-${c.st[0]}">${ic(P.play,16,'currentColor')}<span>شنیدن قصهٔ او</span></a></div>
+  <div class="he-feat"><div class="he-ph">${chImg(c,sx)}</div><i class="he-sh"></i><span class="he-chip">${esc(c.rl)}</span><h2>${esc(c.n)}</h2><p>${esc(c.d)}</p><a class="he-go" href="#detail-${c.st[0]}">${ic(P.play,16,'currentColor')}<span>شنیدن قصهٔ او</span></a></div>
   <div class="he-cnt"><b>همهٔ شخصیت‌ها</b><span>${fa(open)} از ${fa(CHARS.length)}</span></div>
-  <div class="he-grid">${list.map(x=>{const u=chHeard(x),s2=stOf(x.im);return `<button class="he-i${u?'':' lk'}${x===c?' on':''}" data-i="${CHARS.indexOf(x)}"><span class="he-av">${s2?coverHTML(s2):''}${u?'':`<span class="lkc">${ic(P.lock,20)}</span>`}</span><span>${esc(x.n)}</span></button>`}).join('')}</div>`;
+  <div class="he-grid">${list.map(x=>{const u=chHeard(x),s2=stOf(x.im);return `<button class="he-i${u?'':' lk'}${x===c?' on':''}" data-i="${CHARS.indexOf(x)}"><span class="he-av">${chImg(x,s2)}${u?'':`<span class="lkc">${ic(P.lock,20)}</span>`}</span><span>${esc(x.n)}</span></button>`}).join('')}</div>`;
   $$('#heBody .he-tabs button').forEach(b=>b.onclick=()=>{heTab=b.dataset.t;const f=CHARS.filter(x=>(heTab==='all'||x.r===heTab)&&chHeard(x))[0];if(f)heSel=f;renderHeroes()});
   $$('#heBody .he-i').forEach(b=>b.onclick=()=>{const x=CHARS[+b.dataset.i];if(!chHeard(x)){toast('قصهٔ '+x.n+' را بشنوید تا باز شود');return}heSel=x;renderHeroes();scrollTo({top:0,behavior:'smooth'})});
 }
@@ -2616,7 +2619,7 @@ function renderHeStrip(){
   const el=$('#heStrip');if(!el)return;
   const ok=CHARS.filter(chHeard),lk=CHARS.filter(c=>!chHeard(c));
   el.innerHTML=`<div class="hs-h"><b>قهرمان‌ها و دیوها</b><a href="#heroes">همه ‹</a></div>
-  <div class="hs-row">${ok.concat(lk).map((x,i)=>{const u=chHeard(x),s2=stOf(x.im);return `<button class="he-i${u?'':' lk'}${i===0?' on':''}" data-i="${CHARS.indexOf(x)}"><span class="he-av">${s2?coverHTML(s2):''}${u?'':`<span class="lkc">${ic(P.lock,20)}</span>`}</span><span>${esc(x.n)}</span></button>`}).join('')}</div>
+  <div class="hs-row">${ok.concat(lk).map((x,i)=>{const u=chHeard(x),s2=stOf(x.im);return `<button class="he-i${u?'':' lk'}${i===0?' on':''}" data-i="${CHARS.indexOf(x)}"><span class="he-av">${chImg(x,s2)}${u?'':`<span class="lkc">${ic(P.lock,20)}</span>`}</span><span>${esc(x.n)}</span></button>`}).join('')}</div>
   <div class="hs-n">${fa(ok.length)} از ${fa(CHARS.length)} باز شده · قصه‌ها را بشنو</div>`;
   $$('#heStrip .he-i').forEach(b=>b.onclick=()=>{const x=CHARS[+b.dataset.i];if(!chHeard(x)){toast('قصهٔ '+x.n+' را بشنوید تا باز شود');return}heSel=x;heTab='all';location.hash='#heroes'});
 }
