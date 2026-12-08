@@ -965,7 +965,7 @@ body.dto #app{visibility:hidden}
 @keyframes entchase{0%,100%{transform:translate(-50%,-50%) scale(.3) rotate(0);opacity:.15}30%{transform:translate(-50%,-50%) scale(1) rotate(45deg);opacity:1}60%{transform:translate(-50%,-50%) scale(.5) rotate(90deg);opacity:.35}}
 @media (prefers-reduced-motion:reduce){#entFrame i{animation:none;opacity:.8}}
 
-/*kface*/.he-av img.face{object-position:50% 22%;transform:scale(1.85);transform-origin:50% 27%}.he-ph img.face{object-position:50% 20%}
+/*kface*/.he-av img.face{object-position:var(--fp,50% 22%);transform:scale(var(--fs,1.85));transform-origin:var(--fo,50% 27%)}.he-ph img.face{transform:none}.he-ph img.face{object-position:50% 20%}
 
 `;
 
@@ -2554,7 +2554,7 @@ function gmVerse(){
 Object.assign(P,{crown:'<path d="M4 18l-1-10 5 4 4-7 4 7 5-4-1 10z"/>',share:'<path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/>',check:'<path d="M5 12.5l4.5 4.5L19 7"/>'});
 const CHARS=[
  {n:'کیومرث',r:'shah',rl:'پادشاه',pic:'kayumars.jpg',d:'نخستین شاه جهان؛ در کوه زندگی می‌کرد و جامه‌اش پوست پلنگ بود.',st:[6],im:6},
- {n:'هوشنگ',r:'shah',rl:'پادشاه',d:'کسی که آتش را پیدا کرد؛ جرقه‌ای که جهان را روشن کرد.',st:[10,11],im:11},
+ {n:'هوشنگ',r:'shah',rl:'پادشاه',pic:'hushang.jpg',fx:'50% 0%',fo:'52% 25%',fs:2.1,d:'کسی که آتش را پیدا کرد؛ جرقه‌ای که جهان را روشن کرد.',st:[10,11],im:11},
  {n:'طهمورث',r:'shah',rl:'پادشاه',d:'طهمورث دیوبند؛ دیوها را به بند کشید.',st:[7],im:7},
  {n:'جمشید',r:'shah',rl:'پادشاه',d:'شاه نوروز؛ روزی را که جهان نو شد جشن گرفت.',st:[8,9,16],im:8},
  {n:'ضحاک',r:'div',rl:'دیو · پادشاه',d:'پادشاهی ستمگر که دو مار بر دوشش روییده بود.',st:[12,13,16],im:12},
@@ -2563,7 +2563,7 @@ const CHARS=[
  {n:'کاوه',r:'pahlavan',rl:'پهلوان',d:'آهنگری که پیش‌بند چرمی‌اش را درفش کرد و بر ضحاک شورید.',st:[14,15],im:14}
 ];
 const stOf=id=>STORIES.find(x=>x.id===id);
-const chImg=(x,s)=>x.pic?`<img class="face" alt="" src="${x.pic}" draggable="false">`:(s?coverHTML(s):'');
+const chImg=(x,s)=>x.pic?`<img class="face" alt="" src="${x.pic}" draggable="false"${x.fx?` style="--fp:${x.fx};--fo:${x.fo};--fs:${x.fs}"`:''}>`:(s?coverHTML(s):'');
 function chHeard(c){if(c===CHARS[0])return true;const p=getProg();return c.st.some(id=>{const q=p[id];return q&&(q.done||q.pos>10)})}
 let heSel=null,heTab='all';
 function renderHeroes(){
