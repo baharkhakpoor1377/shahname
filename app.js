@@ -979,6 +979,25 @@ body.dto #app{visibility:hidden}
 .mk-sp{position:absolute;pointer-events:none;font-size:18px;animation:mkfly .9s ease-out forwards}
 @keyframes mkfly{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
 
+/*glz1*/
+#tab-stories #pager .cover.hero::after,#detail .dt-hero::after{
+  content:"";position:absolute;inset:0;border:0;border-radius:inherit;padding:1.6px;pointer-events:none;z-index:4;display:block;
+  background:conic-gradient(from var(--a),#f7cd4c 0%,#fff0b3 20%,#d89a14 40%,#f7cd4c 55%,#fff0b3 75%,#d89a14 90%,#f7cd4c 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;
+  animation:spin 6.5s linear infinite}
+#tab-stories .hplay{background:rgba(18,30,76,.45);border:1px solid rgba(255,240,179,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 20px -10px rgba(0,0,0,.55)}
+#tab-stories .ft-play,#detail .dt-play{background:linear-gradient(165deg,rgba(255,240,179,.82),rgba(216,154,20,.52));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 24px -12px rgba(0,0,0,.5);color:#1a1203}
+#detail .round{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:rgba(10,19,48,.42);border:1px solid rgba(255,240,179,.32)}
+
+/*glz2*/
+#tab-stories .ft-img::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1.8px;pointer-events:none;z-index:3;display:block;
+  background:conic-gradient(from var(--a),#f7cd4c 0%,#fff0b3 20%,#d89a14 40%,#f7cd4c 55%,#fff0b3 75%,#d89a14 90%,#f7cd4c 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;
+  animation:spin 6.5s linear infinite}
+
 `;
 
 /* ================= markup ================= */
