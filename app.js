@@ -769,7 +769,7 @@ body.dto #app{visibility:hidden}
 #tab-stories .hs{margin:10px 0 0}
 #tab-stories .hs-n{border-bottom:0;padding-bottom:6px}
 .ft{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:22px}
-.ft-img{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:1/1.08;box-shadow:0 22px 50px rgba(0,0,0,.55);background:#0a1030}
+.ft-img{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 22px 50px rgba(0,0,0,.55);background:#0a1030}
 .ft-img img,.ft-img svg{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
 .ft-img::after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(240,217,160,.35);background:linear-gradient(180deg,transparent 70%,rgba(0,0,0,.4))}
 .ft-tx{min-width:0;text-align:right}
@@ -997,6 +997,21 @@ body.dto #app{visibility:hidden}
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;
   animation:spin 6.5s linear infinite}
+
+/*glz3*/
+#tab-stories .ft-play,#detail .dt-play{
+  position:relative;border:0;overflow:visible;
+  background:linear-gradient(165deg,rgba(201,184,140,.55),rgba(120,94,38,.42));
+  color:#f3ecd8;
+  animation:ftpulse 2.8s ease-in-out infinite}
+#tab-stories .ft-play::after,#detail .dt-play::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:1;display:block;
+  background:conic-gradient(from var(--a),#f7cd4c 0%,#fff0b3 20%,#d89a14 40%,#f7cd4c 55%,#fff0b3 75%,#d89a14 90%,#f7cd4c 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;
+  animation:spin 6.5s linear infinite}
+#tab-stories .ft-play>*,#detail .dt-play>*{position:relative;z-index:2}
+@keyframes ftpulse{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 20px -10px rgba(0,0,0,.5),0 0 0 0 rgba(247,205,76,0)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 26px -10px rgba(0,0,0,.5),0 0 20px 3px rgba(247,205,76,.3)}}
 
 `;
 
