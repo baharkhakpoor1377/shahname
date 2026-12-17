@@ -2621,7 +2621,7 @@ const CHARS=[
  {n:'جمشید',r:'shah',rl:'پادشاه',d:'شاه نوروز؛ روزی را که جهان نو شد جشن گرفت.',st:[8,9,16],im:8},
  {n:'ضحاک',r:'div',rl:'دیو · پادشاه',d:'پادشاهی ستمگر که دو مار بر دوشش روییده بود.',st:[12,13,16],im:12},
  {n:'کاوه',r:'pahlavan',rl:'پهلوان',d:'آهنگری که پیش‌بند چرمی‌اش را درفش کرد و بر ضحاک شورید.',st:[14,15],im:14},
- {n:'فریدون',r:'pahlavan',rl:'پهلوان',d:'جوانی شجاع که در کودکی با شیر گاو بزرگ شد و بر ضحاک ستمگر شورید.',st:[17],im:17}];
+ {n:'فریدون',r:'pahlavan',rl:'پهلوان',d:'جوانی شجاع که در کودکی با شیر گاو بزرگ شد، بر ضحاک ستمگر شورید و پادشاهی مهربان شد.',st:[17,18],im:18}];
 const stOf=id=>STORIES.find(x=>x.id===id);
 const chImg=(x,s)=>x.pic?`<img class="face" alt="" src="${x.pic}" draggable="false"${x.fx?` style="--fp:${x.fx};--fo:${x.fo};--fs:${x.fs}"`:''}>`:(s?coverHTML(s):'');
 function chHeard(c){if(c===CHARS[0])return true;const p=getProg();return c.st.some(id=>{const q=p[id];return q&&(q.done||q.pos>10)})}
